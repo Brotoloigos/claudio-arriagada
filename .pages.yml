@@ -1,0 +1,133 @@
+# Panel de edición del sitio (Pages CMS: https://app.pagescms.org)
+media:
+  input: img/subidas
+  output: /img/subidas
+
+content:
+  - name: general
+    label: Datos generales
+    type: file
+    path: _data/general.yml
+    fields:
+      - name: titular
+        label: Frase principal de la portada
+        type: text
+        required: true
+      - name: bajada
+        label: Texto bajo la frase principal
+        type: text
+      - name: zona
+        label: Zona de atención
+        type: string
+      - name: foto_portada
+        label: Foto de portada
+        description: Ideal una foto suya en terreno, horizontal. Si queda vacía, se muestra un dibujo de campo.
+        type: image
+      - name: retrato
+        label: Foto de "Sobre mí"
+        description: Retrato cuadrado.
+        type: image
+      - name: sobre_mi
+        label: Texto "Sobre mí"
+        type: text
+      - name: especialidades
+        label: Especialidades (etiquetas)
+        type: string
+        list: true
+      - name: correo
+        label: Correo de contacto
+        type: string
+      - name: telefono
+        label: Teléfono o WhatsApp
+        description: "Ejemplo: +56 9 1234 5678"
+        type: string
+      - name: instagram
+        label: Instagram (enlace completo)
+        type: string
+      - name: linkedin
+        label: LinkedIn (enlace completo)
+        type: string
+
+  - name: servicios
+    label: Servicios
+    type: file
+    path: _data/servicios.yml
+    list: true
+    fields:
+      - name: titulo
+        label: Nombre del servicio
+        type: string
+        required: true
+      - name: descripcion
+        label: Descripción
+        type: text
+      - name: icono
+        label: Dibujo
+        type: select
+        options:
+          values:
+            - { value: grafico, label: Gráfico de barras }
+            - { value: suelo, label: Suelo }
+            - { value: gota, label: Gota de agua }
+            - { value: calendario, label: Calendario }
+            - { value: hoja, label: Hoja }
+            - { value: escudo, label: Escudo (calidad) }
+            - { value: planta, label: Planta }
+            - { value: tractor, label: Tractor }
+
+  - name: proyectos
+    label: Proyectos
+    type: file
+    path: _data/proyectos.yml
+    list: true
+    fields:
+      - name: titulo
+        label: Título
+        type: string
+        required: true
+      - name: cultivo
+        label: Cultivo
+        type: string
+      - name: comuna
+        label: Comuna
+        type: string
+      - name: resumen
+        label: Resumen
+        description: Superficie, qué problema había, qué se hizo y qué resultado dio.
+        type: text
+      - name: foto
+        label: Foto
+        type: image
+
+  - name: charlas
+    label: Charlas y prensa
+    type: file
+    path: _data/charlas.yml
+    list: true
+    fields:
+      - name: titulo
+        label: Título
+        type: string
+        required: true
+      - name: tipo
+        label: Tipo
+        type: select
+        options:
+          values: [Ponencia, Presentación, Charla, Entrevista, Nota de prensa, Radio, Televisión, Podcast]
+      - name: lugar
+        label: Evento o medio
+        description: "Ejemplo: Seminario de Berries INIA, Radio Sago, El Austral de Osorno"
+        type: string
+      - name: fecha
+        label: Fecha
+        type: date
+      - name: enlace
+        label: Enlace al video, nota o presentación
+        description: Pega aquí el enlace de YouTube, del diario o de la presentación.
+        type: string
+      - name: resumen
+        label: Resumen
+        type: text
+      - name: foto
+        label: Foto (opcional)
+        type: image

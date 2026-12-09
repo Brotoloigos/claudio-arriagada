@@ -1,0 +1,9 @@
+# Configuración del sitio (no hace falta tocarlo desde el panel)
+title: Claudio Arriagada · Ingeniero Agrónomo
+baseurl: "/claudio-arriagada"   # al usar claudioarriagada.cl, dejar ""
+url: "https://brotoloigos.github.io"
+propuesta: true                 # muestra la franja de "propuesta"; poner false al publicar
+lang: es
+exclude:
+  - README.md
+  - .pages.yml

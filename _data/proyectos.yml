@@ -1,0 +1,15 @@
+- titulo: Dirección técnica de huerto piloto
+  cultivo: Frambuesas
+  comuna: Río Bueno
+  resumen: "[Superficie, problema inicial, intervención y resultado]"
+  foto: ""
+- titulo: "[Título del proyecto]"
+  cultivo: Avellanos
+  comuna: Mulchén
+  resumen: "[Superficie, problema inicial, intervención y resultado]"
+  foto: ""
+- titulo: "[Título del proyecto]"
+  cultivo: "[Cultivo]"
+  comuna: "[Comuna]"
+  resumen: "[Superficie, problema inicial, intervención y resultado]"
+  foto: ""

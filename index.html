@@ -1,140 +1,107 @@
+---
+---
+{%- assign g = site.data.general -%}
+{%- assign meses = "ene,feb,mar,abr,may,jun,jul,ago,sep,oct,nov,dic" | split: "," -%}
 <!doctype html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Claudio Arriagada · Ingeniero Agrónomo</title>
-<meta name="description" content="Asesoría agronómica en toda la Región de Los Lagos: diseño de huertos, suelo, riego y acompañamiento por temporada.">
-<meta name="robots" content="noindex">
+<meta name="description" content="{{ g.bajada | escape }}">
+{% if site.propuesta %}<meta name="robots" content="noindex">{% endif %}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:light;--bg:#F3F5EF;--ink:#16231B;--soft:#3E4E44;--mute:#55655A;--g:#2E6B3F;--gd:#1E4A2B;--night:#1F3A29;--line:#DCE2D6;--card:#F8FAF5;--tint:#DCE5D3}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-a{color:var(--g)}a:hover{color:var(--gd)}
-.w{max-width:1180px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.banner{background:var(--ink);color:#DDE7D8;font-size:14px;padding:10px 16px;text-align:center}
-.banner b{color:#fff}
-header{border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
-nav{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;padding-block:16px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:700 20px 'Bricolage Grotesque',sans-serif}
-.links{display:flex;flex-wrap:wrap;gap:20px;align-items:center;font-weight:500;font-size:15px}
-.links a{color:#33443A;text-decoration:none}
-.btn{display:inline-block;background:var(--g);color:#fff!important;text-decoration:none;padding:12px 20px;border-radius:8px;font-weight:600;border:0;font-size:16px;cursor:pointer}
-.btn:hover{background:var(--gd)}
-.ghost{display:inline-block;border:1.5px solid var(--g);color:var(--g);text-decoration:none;padding:11px 19px;border-radius:8px;font-weight:600}
-h1,h2{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;letter-spacing:-.02em;margin:0}
-h1{font-size:clamp(36px,5vw,56px);line-height:1.05}
-h2{font-size:clamp(30px,3.6vw,40px);line-height:1.1}
-h3{margin:0;font-size:19px;font-weight:600}
-p{margin:0}
-.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:48px;align-items:center;padding-block:64px 72px}
-.hero .txt{display:flex;flex-direction:column;gap:20px}
-.kick{font-size:15px;font-weight:600;color:var(--g)}
-.lead{font-size:19px;color:var(--soft);max-width:34em}
-.row{display:flex;flex-wrap:wrap;gap:12px}
-.scene{position:relative;aspect-ratio:4/5;max-height:560px;border-radius:16px;overflow:hidden;background:#cfe0c6}
-.scene svg{position:absolute;inset:0;width:100%;height:100%}
-.tag{position:absolute;left:16px;bottom:16px;background:rgba(255,255,255,.92);color:var(--ink);font-size:13px;padding:6px 10px;border-radius:6px}
-.band{padding-block:clamp(48px,6vw,80px)}
-.white{background:#fff;border-block:1px solid var(--line)}
-.head{display:flex;flex-direction:column;gap:12px;max-width:640px;margin-bottom:36px}
-.head p{font-size:17px;color:var(--soft)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:20px}
-.card{border:1px solid var(--line);border-radius:12px;padding:24px;background:var(--card);display:flex;flex-direction:column;gap:10px}
-.card p{font-size:15px;color:#46564C}
-.ic{width:44px;height:44px;border-radius:10px;background:#E2ECDD;display:grid;place-items:center}
-.proj{display:flex;flex-direction:column;gap:12px}
-.ph{aspect-ratio:4/3;border-radius:12px;background:var(--tint);display:grid;place-items:center;color:#4A5D50;font-size:14px;overflow:hidden;position:relative}
-.ph svg{position:absolute;inset:0;width:100%;height:100%}
-.ph span{position:relative;background:rgba(255,255,255,.9);padding:5px 10px;border-radius:6px}
-.cat{font-size:14px;font-weight:600;color:var(--g)}
-.pend{color:#6B4F12;background:#FFF4D6;padding:1px 6px;border-radius:4px;font-size:.92em}
-.dark{background:var(--night);color:#EEF3EA}
-.about{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:48px;align-items:center}
-.port{aspect-ratio:1;width:100%;height:auto;border-radius:16px;object-fit:cover;display:block}
-.badge{position:absolute;left:16px;bottom:16px;right:16px;max-width:300px;display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.95);padding:10px 14px 10px 10px;border-radius:12px;box-shadow:0 2px 8px rgba(22,35,27,.12)}
-.badge img{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none}
-.badge b{display:block;font-size:16px}
-.badge span{font-size:14px;color:var(--soft)}
-.about p{font-size:18px;color:#D6E2D1;line-height:1.65}
-.about .pend{color:#3B2C08}
-.chips{display:flex;flex-wrap:wrap;gap:10px}
-.chips span{border:1px solid #6C8F74;border-radius:999px;padding:7px 14px;font-size:14px}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:24px}
-.step{border-top:3px solid var(--g);padding-top:16px;display:flex;flex-direction:column;gap:8px}
-.step b{font:700 28px 'Bricolage Grotesque',sans-serif;color:var(--g)}
-.step p{font-size:15px;color:#46564C}
-.contact{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px}
-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,28px)}
-label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500}
-input,select,textarea{font:16px Inter,sans-serif;padding:12px;border:1px solid #B9C4B3;border-radius:8px;background:#fff;color:var(--ink);width:100%}
-.full{grid-column:1/-1}
-#ok{grid-column:1/-1;background:#E2ECDD;border-radius:8px;padding:12px;font-size:15px}
-[hidden]{display:none!important}
-footer{background:var(--ink);color:#B8C6B2;font-size:14px}
-footer .w{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;padding-block:28px}
-@media(max-width:820px){.hero,.about,.contact{grid-template-columns:minmax(0,1fr)}.scene{aspect-ratio:4/3}.port{max-width:320px}}
-@media(max-width:560px){form{grid-template-columns:minmax(0,1fr)}.links a:not(.btn){display:none}}
-</style>
+<link rel="stylesheet" href="{{ '/assets/estilo.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 </head>
 <body>
-<div class="banner">Propuesta de sitio para <b>claudioarriagada.cl</b> · Lo marcado en amarillo son datos por completar</div>
+{% if site.propuesta %}<div class="banner">Propuesta de sitio para <b>claudioarriagada.cl</b> · Lo marcado en amarillo son datos por completar</div>{% endif %}
 
 <header><div class="w"><nav>
 <a class="brand" href="#inicio"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="#2E6B3F" stroke-width="2" aria-hidden="true"><path d="M16 29V13"/><path d="M16 17c0-6 4-10 11-10 0 7-4 11-11 10z"/><path d="M16 21c0-5-3-8-9-8 0 5 3 8 9 8z"/></svg>Claudio Arriagada</a>
-<div class="links"><a href="#servicios">Servicios</a><a href="#proyectos">Proyectos</a><a href="#sobre-mi">Sobre mí</a><a class="btn" href="#contacto">Contacto</a></div>
+<div class="links"><a href="#servicios">Servicios</a><a href="#proyectos">Proyectos</a><a href="#charlas">Charlas y prensa</a><a href="#sobre-mi">Sobre mí</a><a class="btn" href="#contacto">Contacto</a></div>
 </nav></div></header>
 
 <section id="inicio" class="w hero">
 <div class="txt">
 <p class="kick">Ingeniero Agrónomo · Región de Los Lagos</p>
-<h1>Asesoría agronómica para que tu huerto rinda desde la primera temporada</h1>
-<p class="lead">Planificación de cultivos, establecimiento de huertos frutales y berries, manejo de suelo y riego. Acompañamiento en terreno, de la idea a la cosecha.</p>
+<h1>{% include t.html v=g.titular %}</h1>
+<p class="lead">{% include t.html v=g.bajada %}</p>
 <div class="row"><a class="btn" href="#contacto">Agenda una visita</a><a class="ghost" href="#proyectos">Ver proyectos</a></div>
-<p style="font-size:15px;color:var(--mute)">Atiendo en toda la Región de Los Lagos (X Región): Osorno, Llanquihue, Chiloé y Palena.</p>
+<p style="font-size:15px;color:var(--mute)">{% include t.html v=g.zona %}</p>
 </div>
-<div class="scene" id="scene"><div class="badge"><img src="img/claudio-arriagada.jpg" alt="Claudio Arriagada" width="56" height="56"><div><b>Claudio Arriagada</b><span>Ingeniero Agrónomo</span></div></div></div>
+<div class="scene">
+{% if g.foto_portada and g.foto_portada != "" %}<img class="cover" src="{{ g.foto_portada | relative_url }}" alt="Claudio Arriagada en terreno">{% else %}<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE3EE"/><stop offset="1" stop-color="#EEF3E2"/></linearGradient></defs><rect width="400" height="500" fill="url(#sk)"/><path d="M150 230 L215 110 L238 140 L290 230Z" fill="#B9C9CF"/><path d="M196 145 L215 110 L234 137 L222 150 L210 140Z" fill="#fff"/><path d="M0 260 Q100 200 200 240 T400 225 V500 H0Z" fill="#8FAE84"/><path d="M0 330 Q120 290 260 320 T400 310 V500 H0Z" fill="#78A06A"/>{% for k in (0..9) %}{% assign y = k | times: 42 | plus: 380 %}{% assign m = k | modulo: 2 %}<path d="M-20 {{ y | plus: 60 }} Q200 {{ y }} 420 {{ y | plus: 40 }}" stroke="{% if m == 1 %}#3F7A3A{% else %}#5E9550{% endif %}" stroke-width="22" fill="none" stroke-linecap="round"/>{% endfor %}<g fill="#2F5A33"><circle cx="40" cy="290" r="22"/><circle cx="68" cy="296" r="16"/><circle cx="360" cy="276" r="20"/></g></svg>{% endif %}
+{% if g.retrato and g.retrato != "" %}<div class="badge"><img src="{{ g.retrato | relative_url }}" alt="" width="56" height="56"><div><b>Claudio Arriagada</b><span>Ingeniero Agrónomo</span></div></div>{% endif %}
+</div>
 </section>
 
 <section id="servicios" class="band white"><div class="w">
 <div class="head"><h2>Servicios</h2><p>Asesoría puntual o acompañamiento por temporada, según el tamaño y la etapa de tu proyecto.</p></div>
-<div class="grid" id="svc"></div>
+<div class="grid">
+{% for s in site.data.servicios %}<div class="card"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2E6B3F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ site.data.iconos[s.icono] | default: site.data.iconos.hoja }}"/></svg></div><h3>{% include t.html v=s.titulo %}</h3><p>{% include t.html v=s.descripcion %}</p></div>
+{% endfor %}
+</div>
 </div></section>
 
 <section id="proyectos" class="band"><div class="w">
 <div class="head"><h2>Proyectos e intervenciones</h2><p>Campos donde he trabajado: qué había, qué hicimos y qué resultado dio.</p></div>
-<div class="grid" id="prj"></div>
+<div class="grid">
+{% for p in site.data.proyectos %}<article class="proj"><div class="ph">{% if p.foto and p.foto != "" %}<img src="{{ p.foto | relative_url }}" alt="{{ p.titulo | escape }}" loading="lazy">{% else %}<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect width="400" height="300" fill="#DCEAF0"/><path d="M0 120 L80 70 L150 110 L230 50 L320 105 L400 80 V300 H0Z" fill="#9FB89A"/><rect y="130" width="400" height="170" fill="#7FA36F"/>{% for k in (0..6) %}{% assign y = k | times: 24 | plus: 60 %}{% assign m = k | modulo: 2 %}<path d="M0 {{ y | plus: 40 }} Q200 {{ y }} 400 {{ y | plus: 30 }}" stroke="{% if m == 1 %}#3F7A3A{% else %}#5E9550{% endif %}" stroke-width="14" fill="none" stroke-linecap="round"/>{% endfor %}</svg><span>Foto del proyecto</span>{% endif %}</div>
+<p class="cat">{% include t.html v=p.cultivo %} · {% include t.html v=p.comuna %}</p>
+<h3 style="font-size:21px">{% include t.html v=p.titulo %}</h3>
+<p class="desc">{% include t.html v=p.resumen %}</p></article>
+{% endfor %}
+</div>
+</div></section>
+
+<section id="charlas" class="band white"><div class="w">
+<div class="head"><h2>Charlas y prensa</h2><p>Ponencias, presentaciones y entrevistas en medios sobre cultivo y manejo de huertos.</p></div>
+<div class="talks">
+{% assign charlas = site.data.charlas | sort: "fecha", "first" | reverse %}
+{% for c in charlas %}<article class="talk">{% if c.foto and c.foto != "" %}<img src="{{ c.foto | relative_url }}" alt="" loading="lazy">{% endif %}<div class="in">
+<div class="top"><span class="type">{{ c.tipo | default: "Charla" }}</span>{% if c.fecha and c.fecha != "" %}{% assign mi = c.fecha | date: "%-m" | minus: 1 %}<span>{{ meses[mi] }} {{ c.fecha | date: "%Y" }}</span>{% endif %}</div>
+<h3>{% include t.html v=c.titulo %}</h3>
+{% if c.lugar and c.lugar != "" %}<p class="where">{% include t.html v=c.lugar %}</p>{% endif %}
+{% if c.resumen and c.resumen != "" %}<p class="desc">{% include t.html v=c.resumen %}</p>{% endif %}
+{% if c.enlace and c.enlace != "" %}<a class="more" href="{{ c.enlace }}" target="_blank" rel="noopener">Ver {% if c.tipo == "Entrevista" or c.tipo == "Nota de prensa" %}nota{% elsif c.tipo == "Radio" or c.tipo == "Podcast" %}audio{% else %}video o presentación{% endif %} →</a>{% endif %}
+</div></article>
+{% endfor %}
+</div>
 </div></section>
 
 <section id="sobre-mi" class="band dark"><div class="w about">
-<img class="port" src="img/claudio-arriagada.jpg" alt="Retrato de Claudio Arriagada" width="800" height="800">
+{% if g.retrato and g.retrato != "" %}<img class="port" src="{{ g.retrato | relative_url }}" alt="Retrato de Claudio Arriagada" width="800" height="800">{% endif %}
 <div style="display:flex;flex-direction:column;gap:18px">
 <h2>Sobre mí</h2>
-<p>Soy Claudio Arriagada, ingeniero agrónomo <span class="pend">universidad y año</span>. <span class="pend">Dos o tres frases sobre trayectoria, especialidad y forma de trabajar</span>.</p>
-<div class="chips"><span>Berries</span><span>Frutales de nuez</span><span>Suelo y fertilización</span><span>Riego tecnificado</span></div>
+<p>{% include t.html v=g.sobre_mi %}</p>
+<div class="chips">{% for e in g.especialidades %}<span>{{ e | escape }}</span>{% endfor %}</div>
 </div>
 </div></section>
 
 <section class="band"><div class="w">
 <div class="head"><h2>Cómo trabajamos</h2></div>
-<div class="steps" id="stp"></div>
+<div class="steps">
+<div class="step"><b>01</b><h3>Primera conversación</h3><p>Me cuentas tu idea o problema y vemos si puedo ayudarte.</p></div>
+<div class="step"><b>02</b><h3>Visita al campo</h3><p>Recorro el terreno, reviso suelo, agua y condiciones del lugar.</p></div>
+<div class="step"><b>03</b><h3>Propuesta</h3><p>Recibes un plan de trabajo con alcance, etapas y costo.</p></div>
+<div class="step"><b>04</b><h3>Acompañamiento</h3><p>Te acompaño en la ejecución y en las decisiones de cada temporada.</p></div>
+</div>
 </div></section>
 
 <section id="contacto" class="band white"><div class="w contact">
 <div style="display:flex;flex-direction:column;gap:14px">
 <h2>Conversemos de tu campo</h2>
 <p style="font-size:17px;color:var(--soft)">Cuéntame qué quieres plantar o qué problema tienes y te respondo a la brevedad.</p>
-<p style="font-weight:600">claudio@claudioarriagada.cl</p>
-<p style="color:var(--soft)">Teléfono: <span class="pend">por completar</span></p>
+{% if g.correo and g.correo != "" %}<p style="font-weight:600">{{ g.correo | escape }}</p>{% endif %}
+<p style="color:var(--soft)">Teléfono: {% if g.telefono and g.telefono != "" %}{{ g.telefono | escape }}{% else %}<span class="pend">por completar</span>{% endif %}</p>
 </div>
 <form id="f">
 <label for="n">Nombre<input id="n" placeholder="Tu nombre"></label>
 <label for="e">Correo<input id="e" type="email" placeholder="tu@correo.cl"></label>
 <label for="t">Teléfono<input id="t" type="tel" placeholder="+56 9"></label>
 <label for="c">Comuna del campo<input id="c" placeholder="Ej. Osorno"></label>
-<label for="s">Tipo de servicio<select id="s"><option>Nuevo huerto o plantación</option><option>Asesoría de temporada</option><option>Suelo y fertilización</option><option>Riego</option><option>Otro</option></select></label>
+<label for="s">Tipo de servicio<select id="s">{% for s in site.data.servicios %}<option>{{ s.titulo | escape }}</option>{% endfor %}<option>Otro</option></select></label>
 <label for="h">Superficie aprox.<input id="h" placeholder="Ej. 3 ha"></label>
 <label for="m" class="full">Mensaje<textarea id="m" rows="4" placeholder="Qué quieres plantar, en qué etapa estás, qué te preocupa"></textarea></label>
 <button class="btn full" type="submit">Enviar consulta</button>
@@ -142,33 +109,10 @@ footer .w{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;pad
 </form>
 </div></section>
 
-<footer><div class="w"><span>© 2027 Claudio Arriagada · Ingeniero Agrónomo</span><span>Instagram · LinkedIn</span></div></footer>
+<footer><div class="w"><span>© {{ site.time | date: "%Y" }} Claudio Arriagada · Ingeniero Agrónomo</span><span>{% if g.instagram and g.instagram != "" %}<a href="{{ g.instagram }}">Instagram</a> · {% endif %}{% if g.linkedin and g.linkedin != "" %}<a href="{{ g.linkedin }}">LinkedIn</a> · {% endif %}<a href="https://app.pagescms.org" rel="nofollow">Editar el sitio</a></span></div></footer>
 
 <script>
-{
-const svc=[
-['Diseño de huertos','Elección de especie y variedad, marco de plantación, orientación de hileras y calendario de establecimiento.','M4 20h16M6 20V10M12 20V6M18 20v-8'],
-['Suelo y fertilización','Lectura del análisis de suelo, plan de enmiendas y programa de fertilización por etapa del cultivo.','M3 14h18M5 18h14M12 14V4M9 7l3-3 3 3'],
-['Riego','Cálculo de demanda hídrica, sectorización por cuarteles y criterios de programación del riego.','M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z'],
-['Asesoría de temporada','Visitas periódicas en terreno: poda, sanidad, nutrición y decisiones de manejo durante el año.','M8 3v4M16 3v4M4 9h16M5 5h14v15H5z'],
-['Sanidad vegetal','Monitoreo de plagas y enfermedades, y programa fitosanitario ajustado a tu huerto.','M12 21c-5-3-8-7-8-11a8 8 0 0 1 16 0c0 4-3 8-8 11zM12 7v6'],
-['Proyectos y certificación','Apoyo en proyectos de inversión y en la preparación para certificaciones de calidad.','M9 12l2 2 4-4M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z']];
-document.getElementById('svc').innerHTML=svc.map(([t,d,i])=>`<div class="card"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2E6B3F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${i}"/></svg></div><h3>${t}</h3><p>${d}</p></div>`).join('');
-
-const rows=(c1,c2)=>{let o='';for(let k=0;k<7;k++){const y=60+k*24;o+=`<path d="M0 ${y+40} Q200 ${y} 400 ${y+30}" stroke="${k%2?c1:c2}" stroke-width="14" fill="none" stroke-linecap="round"/>`}return o};
-const ph=(sky,c1,c2)=>`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect width="400" height="300" fill="${sky}"/><path d="M0 120 L80 70 L150 110 L230 50 L320 105 L400 80 V300 H0Z" fill="#9FB89A"/><rect y="130" width="400" height="170" fill="#7FA36F"/>${rows(c1,c2)}</svg>`;
-const prj=[['Frambuesas · Río Bueno','Dirección técnica de huerto piloto',ph('#DCEAF0','#3F7A3A','#5E9550')],['Avellanos · Mulchén','Título del proyecto',ph('#E8EEDD','#4D6B2E','#6E8C45')],['Cultivo · comuna','Título del proyecto',ph('#E3EBE6','#386B4A','#55885F')]];
-document.getElementById('prj').innerHTML=prj.map(([c,t,s],i)=>`<article class="proj"><div class="ph">${s}<span>Foto del proyecto ${i+1}</span></div><p class="cat">${c}</p><h3 style="font-size:21px">${i?`<span class="pend">${t}</span>`:t}</h3><p style="font-size:15px;color:#46564C"><span class="pend">Superficie, problema inicial, intervención y resultado</span></p></article>`).join('');
-
-const stp=[['01','Primera conversación','Me cuentas tu idea o problema y vemos si puedo ayudarte.'],['02','Visita al campo','Recorro el terreno, reviso suelo, agua y condiciones del lugar.'],['03','Propuesta','Recibes un plan de trabajo con alcance, etapas y costo.'],['04','Acompañamiento','Te acompaño en la ejecución y en las decisiones de cada temporada.']];
-document.getElementById('stp').innerHTML=stp.map(([n,t,d])=>`<div class="step"><b>${n}</b><h3>${t}</h3><p>${d}</p></div>`).join('');
-
-const sc=document.getElementById('scene');
-let hills='';for(let k=0;k<10;k++){const y=380+k*42;hills+=`<path d="M-20 ${y+60} Q200 ${y} 420 ${y+40}" stroke="${k%2?'#3F7A3A':'#5E9550'}" stroke-width="22" fill="none" stroke-linecap="round"/>`}
-sc.insertAdjacentHTML('afterbegin',`<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE3EE"/><stop offset="1" stop-color="#EEF3E2"/></linearGradient></defs><rect width="400" height="500" fill="url(#sk)"/><path d="M150 230 L215 110 L238 140 L290 230Z" fill="#B9C9CF"/><path d="M196 145 L215 110 L234 137 L222 150 L210 140Z" fill="#fff"/><path d="M0 260 Q100 200 200 240 T400 225 V500 H0Z" fill="#8FAE84"/><path d="M0 330 Q120 290 260 320 T400 310 V500 H0Z" fill="#78A06A"/>${hills}<g fill="#2F5A33"><circle cx="40" cy="290" r="22"/><circle cx="68" cy="296" r="16"/><circle cx="360" cy="276" r="20"/></g></svg>`);
-
-document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();document.getElementById('ok').hidden=false});
-}
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();document.getElementById('ok').hidden=false});
 </script>
 </body>
 </html>

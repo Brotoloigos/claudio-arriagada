@@ -1,0 +1,9 @@
+# Dibujos disponibles para los servicios (el panel ofrece estos nombres)
+grafico: "M4 20h16M6 20V10M12 20V6M18 20v-8"
+suelo: "M3 14h18M5 18h14M12 14V4M9 7l3-3 3 3"
+gota: "M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"
+calendario: "M8 3v4M16 3v4M4 9h16M5 5h14v15H5z"
+hoja: "M12 21c-5-3-8-7-8-11a8 8 0 0 1 16 0c0 4-3 8-8 11zM12 7v6"
+escudo: "M9 12l2 2 4-4M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"
+planta: "M12 21V11M12 14c0-5 3-8 8-8 0 5-3 8-8 8zM12 17c0-4-2.5-6.5-7-6.5 0 4 2.5 6.5 7 6.5z"
+tractor: "M3 16V9h7l2 4h5v3M7 19a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM5 9V6h4"

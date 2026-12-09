@@ -1,0 +1,21 @@
+- titulo: "[Título de la ponencia]"
+  tipo: Ponencia
+  lugar: "[Seminario, congreso o institución]"
+  fecha: ""
+  enlace: ""
+  resumen: "[Una o dos frases sobre el tema]"
+  foto: ""
+- titulo: "[Título de la entrevista o nota]"
+  tipo: Entrevista
+  lugar: "[Radio, diario o canal]"
+  fecha: ""
+  enlace: ""
+  resumen: "[Una o dos frases sobre el tema]"
+  foto: ""
+- titulo: "[Título de la presentación]"
+  tipo: Presentación
+  lugar: "[Evento o agrupación]"
+  fecha: ""
+  enlace: ""
+  resumen: "[Una o dos frases sobre el tema]"
+  foto: ""

@@ -1,0 +1,18 @@
+- titulo: Diseño de huertos
+  descripcion: Elección de especie y variedad, marco de plantación, orientación de hileras y calendario de establecimiento.
+  icono: grafico
+- titulo: Suelo y fertilización
+  descripcion: Lectura del análisis de suelo, plan de enmiendas y programa de fertilización por etapa del cultivo.
+  icono: suelo
+- titulo: Riego
+  descripcion: Cálculo de demanda hídrica, sectorización por cuarteles y criterios de programación del riego.
+  icono: gota
+- titulo: Asesoría de temporada
+  descripcion: "Visitas periódicas en terreno: poda, sanidad, nutrición y decisiones de manejo durante el año."
+  icono: calendario
+- titulo: Sanidad vegetal
+  descripcion: Monitoreo de plagas y enfermedades, y programa fitosanitario ajustado a tu huerto.
+  icono: hoja
+- titulo: Proyectos y certificación
+  descripcion: Apoyo en proyectos de inversión y en la preparación para certificaciones de calidad.
+  icono: escudo
