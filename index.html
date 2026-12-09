@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Claudio Arriagada · Ingeniero Agrónomo</title>
-<meta name="description" content="Asesoría agronómica en el sur de Chile: diseño de huertos, suelo, riego y acompañamiento por temporada.">
+<meta name="description" content="Asesoría agronómica en toda la Región de Los Lagos: diseño de huertos, suelo, riego y acompañamiento por temporada.">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -53,7 +53,11 @@ p{margin:0}
 .pend{color:#6B4F12;background:#FFF4D6;padding:1px 6px;border-radius:4px;font-size:.92em}
 .dark{background:var(--night);color:#EEF3EA}
 .about{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:48px;align-items:center}
-.port{aspect-ratio:1;border-radius:16px;background:#2F5039;display:grid;place-items:center;color:#C9D8C4}
+.port{aspect-ratio:1;width:100%;height:auto;border-radius:16px;object-fit:cover;display:block}
+.badge{position:absolute;left:16px;bottom:16px;right:16px;max-width:300px;display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.95);padding:10px 14px 10px 10px;border-radius:12px;box-shadow:0 2px 8px rgba(22,35,27,.12)}
+.badge img{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none}
+.badge b{display:block;font-size:16px}
+.badge span{font-size:14px;color:var(--soft)}
 .about p{font-size:18px;color:#D6E2D1;line-height:1.65}
 .about .pend{color:#3B2C08}
 .chips{display:flex;flex-wrap:wrap;gap:10px}
@@ -85,13 +89,13 @@ footer .w{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;pad
 
 <section id="inicio" class="w hero">
 <div class="txt">
-<p class="kick">Ingeniero Agrónomo · Sur de Chile</p>
+<p class="kick">Ingeniero Agrónomo · Región de Los Lagos</p>
 <h1>Asesoría agronómica para que tu huerto rinda desde la primera temporada</h1>
 <p class="lead">Planificación de cultivos, establecimiento de huertos frutales y berries, manejo de suelo y riego. Acompañamiento en terreno, de la idea a la cosecha.</p>
 <div class="row"><a class="btn" href="#contacto">Agenda una visita</a><a class="ghost" href="#proyectos">Ver proyectos</a></div>
-<p style="font-size:14px;color:var(--mute)">Zona de atención: <span class="pend">regiones por definir</span></p>
+<p style="font-size:15px;color:var(--mute)">Atiendo en toda la Región de Los Lagos (X Región): Osorno, Llanquihue, Chiloé y Palena.</p>
 </div>
-<div class="scene" id="scene"><span class="tag">Aquí va una foto de Claudio en terreno</span></div>
+<div class="scene" id="scene"><div class="badge"><img src="img/claudio-arriagada.jpg" alt="Claudio Arriagada" width="56" height="56"><div><b>Claudio Arriagada</b><span>Ingeniero Agrónomo</span></div></div></div>
 </section>
 
 <section id="servicios" class="band white"><div class="w">
@@ -105,7 +109,7 @@ footer .w{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;pad
 </div></section>
 
 <section id="sobre-mi" class="band dark"><div class="w about">
-<div class="port">Retrato de Claudio</div>
+<img class="port" src="img/claudio-arriagada.jpg" alt="Retrato de Claudio Arriagada" width="800" height="800">
 <div style="display:flex;flex-direction:column;gap:18px">
 <h2>Sobre mí</h2>
 <p>Soy Claudio Arriagada, ingeniero agrónomo <span class="pend">universidad y año</span>. <span class="pend">Dos o tres frases sobre trayectoria, especialidad y forma de trabajar</span>.</p>
