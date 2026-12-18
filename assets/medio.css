@@ -204,6 +204,7 @@ body{font-size:16.5px}
 .lk a{font-stretch:100%;font-weight:600;font-size:20px;min-height:52px}
 .lk .btn{font-size:18px}
 .mos{gap:40px 0}
+.cif dt{font-size:34px}.cif dl{gap:30px 14px}
 .mos article:nth-child(n),.mos article:nth-child(n+4):nth-child(n){grid-column:1}
 .mos article:nth-child(n+4):nth-child(n) img{aspect-ratio:4/3}
 .yo{min-height:0}.yo .tx p{font-size:17px}

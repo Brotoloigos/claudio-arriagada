@@ -166,6 +166,7 @@ content:
       - { name: periodo, label: Período, type: string, description: "Ejemplo: 2014 – hoy" }
       - { name: lugar, label: Empresa o institución, type: string, required: true }
       - { name: cargo, label: Cargo, type: string }
+      - { name: enlace, label: Página web (opcional), type: string }
 
   - name: cifras
     label: Cifras destacadas

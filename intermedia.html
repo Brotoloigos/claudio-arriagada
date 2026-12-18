@@ -51,8 +51,8 @@ permalink: /intermedia/
 </div></section>
 
 <section id="sobre-mi"><div class="yo"><img src="{{ g.retrato | relative_url }}" alt="Claudio Arriagada en terreno, con paneles solares al fondo" loading="lazy"><div class="tx"><h2>Sobre mí</h2>
-{% assign parrafos = g.sobre_mi | newline_to_br | split: "<br />" %}{% for p in parrafos %}{% assign q = p | strip %}{% if q != "" %}<p>{{ q | escape }}</p>{% endif %}{% endfor %}</div></div>
-<div class="w tray"><h3 class="gr">Trayectoria</h3><ul>{% for t in site.data.trayectoria %}<li><span>{{ t.periodo | escape }}</span><b>{{ t.lugar | escape }}</b><span>{{ t.cargo | escape }}</span></li>{% endfor %}</ul></div>
+{% assign parrafos = g.sobre_mi | newline_to_br | split: "<br />" %}{% for p in parrafos %}{% assign q = p | strip %}{% if q != "" %}<p>{{ q | escape | replace: "Volcanes Patagonia SpA", '<a href="https://volcanespatagonia.cl/" target="_blank" rel="noopener">Volcanes Patagonia SpA</a>' }}</p>{% endif %}{% endfor %}</div></div>
+<div class="w tray"><h3 class="gr">Trayectoria</h3><ul>{% for t in site.data.trayectoria %}<li><span>{{ t.periodo | escape }}</span><b>{% if t.enlace and t.enlace != "" %}<a href="{{ t.enlace }}" target="_blank" rel="noopener">{{ t.lugar | escape }}</a>{% else %}{{ t.lugar | escape }}{% endif %}</b><span>{{ t.cargo | escape }}</span></li>{% endfor %}</ul></div>
 {% if site.data.charlas.size > 0 %}<div class="w pr"><h3 class="gr">En la prensa</h3>{% assign charlas = site.data.charlas | sort: "fecha", "first" | reverse %}{% for c in charlas %}<a href="{{ c.enlace }}" target="_blank" rel="noopener"><span>{{ c.fecha | date: "%Y" }}</span><span><b>{{ c.titulo | escape }}</b><span>{{ c.lugar | escape }}</span></span></a>{% endfor %}</div>{% endif %}
 </section>
 

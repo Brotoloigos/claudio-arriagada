@@ -157,3 +157,4 @@ nav{position:relative;flex-wrap:nowrap;padding-block:10px}
 .port{max-width:none;aspect-ratio:1;object-position:50% 75%}
 form .row .btn,form .row .ghost{width:100%}
 }
+.dark p a,.dark .tray a{color:#CFE6BF}

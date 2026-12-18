@@ -86,11 +86,11 @@
 {% if g.retrato and g.retrato != "" %}<img class="port" src="{{ g.retrato | relative_url }}" alt="Claudio Arriagada en terreno, con paneles solares al fondo" width="800" height="1000" loading="lazy">{% endif %}
 <div class="bio">
 <h2>Sobre mí</h2>
-{% assign parrafos = g.sobre_mi | newline_to_br | split: "<br />" %}{% for p in parrafos %}{% assign q = p | strip %}{% if q != "" %}<p>{% include t.html v=q %}</p>{% endif %}{% endfor %}
+{% assign parrafos = g.sobre_mi | newline_to_br | split: "<br />" %}{% for p in parrafos %}{% assign q = p | strip %}{% if q != "" %}<p>{{ q | escape | replace: "Volcanes Patagonia SpA", '<a href="https://volcanespatagonia.cl/" target="_blank" rel="noopener">Volcanes Patagonia SpA</a>' }}</p>{% endif %}{% endfor %}
 <div class="chips">{% for e in g.especialidades %}<span>{{ e | escape }}</span>{% endfor %}</div>
 </div>
 {% if site.data.trayectoria.size > 0 %}<div class="tray"><h3>Trayectoria</h3><ul>
-{% for t in site.data.trayectoria %}<li><span class="per">{{ t.periodo | escape }}</span><span><b>{{ t.lugar | escape }}</b><br>{{ t.cargo | escape }}</span></li>
+{% for t in site.data.trayectoria %}<li><span class="per">{{ t.periodo | escape }}</span><span><b>{% if t.enlace and t.enlace != "" %}<a href="{{ t.enlace }}" target="_blank" rel="noopener">{{ t.lugar | escape }}</a>{% else %}{{ t.lugar | escape }}{% endif %}</b><br>{{ t.cargo | escape }}</span></li>
 {% endfor %}</ul></div>{% endif %}
 </div></section>
 
