@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{ '/assets/sitio.css' | relative_url }}?v={{ site.time | date: '%s' }}">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Claudio Arriagada Bustamante","jobTitle":"Ingeniero Agrónomo","alumniOf":"Universidad Austral de Chile","url":{{ '/' | absolute_url | jsonify }},"image":{{ g.retrato | absolute_url | jsonify }},"telephone":{{ g.telefono | jsonify }},"email":{{ g.correo | jsonify }},"knowsAbout":{{ g.especialidades | jsonify }}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Claudio Arriagada Bustamante","jobTitle":"Ingeniero Agrónomo","alumniOf":"Universidad Austral de Chile","workLocation":[{"@type":"Place","name":"Región del Biobío, Chile"},{"@type":"Place","name":"Región de La Araucanía, Chile"},{"@type":"Place","name":"Región de Los Ríos, Chile"},{"@type":"Place","name":"Región de Los Lagos, Chile"}],"url":{{ '/' | absolute_url | jsonify }},"image":{{ g.retrato | absolute_url | jsonify }},"telephone":{{ g.telefono | jsonify }},"email":{{ g.correo | jsonify }},"knowsAbout":{{ g.especialidades | jsonify }}}</script>
 </head>
 <body>
 <header class="top"><nav class="w" aria-label="Principal"><a class="marca" href="#inicio">Claudio Arriagada</a>
@@ -43,6 +43,10 @@
 <div><h2>Servicios</h2><div class="foto" aria-hidden="true">{% for s in site.data.servicios %}<img src="{{ s.foto | default: "/img/subidas/portada.jpg" | relative_url }}" alt="" loading="lazy"{% if forloop.first %} class="on"{% endif %}>{% endfor %}</div></div>
 <ul>{% for s in site.data.servicios %}<li><h3>{{ s.titulo | escape }}</h3><p>{{ s.descripcion | escape }}</p></li>{% endfor %}</ul>
 </section>
+
+<section class="zona" id="zona"><div class="w"><h2>{{ g.zona | escape }}</h2>
+<p>Visito campos en las regiones del Biobío, La Araucanía, Los Ríos y Los Lagos.</p>
+<ol aria-label="Ciudades de norte a sur"><li style="--p:0">Los Ángeles</li><li style="--p:.32">Temuco</li><li style="--p:.585">Valdivia</li><li style="--p:.775">Osorno</li><li style="--p:1">Puerto Montt</li></ol></div></section>
 
 <section id="proyectos">
 <div class="proy"><div class="w"><h2>Proyectos</h2>
@@ -67,7 +71,7 @@
 <li><div class="num" aria-hidden="true">3</div><h3>Te propongo un plan</h3><p>Con alcance, etapas y costo.</p></li>
 <li><div class="num" aria-hidden="true">4</div><h3>Te acompaño</h3><p>En la ejecución y en las decisiones de cada temporada.</p></li></ol></div></section>
 
-<section id="contacto" class="con"><div class="iz"><img src="{{ '/img/v2/hojas.jpg' | relative_url }}" alt="" loading="lazy"><div><h2>Conversemos de tu campo</h2><p>{{ g.zona | escape }}</p><a href="https://wa.me/{{ wa }}" target="_blank" rel="noopener">{{ g.telefono | escape }}</a><a href="mailto:{{ g.correo | escape }}">{{ g.correo | escape }}</a></div></div>
+<section id="contacto" class="con"><div class="iz"><img src="{{ '/img/v2/hojas.jpg' | relative_url }}" alt="" loading="lazy"><div><h2>Conversemos de tu campo</h2><p>{{ g.zona | escape }}.</p><a href="https://wa.me/{{ wa }}" target="_blank" rel="noopener">{{ g.telefono | escape }}</a><a href="mailto:{{ g.correo | escape }}">{{ g.correo | escape }}</a></div></div>
 <form id="f" data-wa="{{ wa }}" data-correo="{{ g.correo | escape }}">
 <label for="n">Nombre<input id="n" name="Nombre" autocomplete="name" required></label>
 <label for="c">Comuna del campo<input id="c" name="Comuna" placeholder="Ej. Osorno"></label>
