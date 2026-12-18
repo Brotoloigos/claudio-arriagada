@@ -32,7 +32,7 @@ h2{font-size:clamp(52px,8vw,128px)}
 /* cifras */
 .cif{background:var(--vino);color:#fff}
 .cif dl{display:grid;grid-template-columns:1.2fr 1fr 1fr 1.35fr;gap:32px 3vw;padding-block:60px 72px}
-.cif dt{font-size:clamp(50px,6.2vw,104px)}
+.cif dt{font-size:clamp(46px,5.6vw,96px);white-space:nowrap}
 .cif dd{margin-top:12px;color:#F1CDD3;max-width:24ch;font-size:17px;line-height:1.4}
 /* servicios */
 .serv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:6vw;padding-block:clamp(72px,9vw,140px)}
@@ -57,7 +57,7 @@ h2{font-size:clamp(52px,8vw,128px)}
 .mos article:nth-child(4n+3){grid-column:span 5}.mos article:nth-child(4n+4){grid-column:span 7;margin-top:72px}
 .mos article:last-child:nth-child(odd){grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:0 4vw;grid-template-rows:1fr auto auto auto auto 1fr}
 .mos article:last-child:nth-child(odd) img{grid-row:1/7;aspect-ratio:16/9}.mos article:last-child:nth-child(odd)>:not(img){grid-column:2}
-.mos article:last-child:nth-child(odd) h3{grid-row:2}
+.mos article:last-child:nth-child(odd) h3{grid-row:2}.mos article:last-child:nth-child(odd) .lugar{grid-row:3}.mos article:last-child:nth-child(odd) .d{grid-row:4}.mos article:last-child:nth-child(odd) .mas{grid-row:5}
 .mos img{width:100%;aspect-ratio:4/3;object-fit:cover}
 .mos h3{font-size:clamp(28px,3vw,46px);margin:18px 0 8px}
 .lugar{font-weight:700;color:var(--vino2)}
