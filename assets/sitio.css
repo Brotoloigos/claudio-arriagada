@@ -36,9 +36,8 @@ h2{font-size:clamp(52px,8vw,128px)}
 .cif dd{margin-top:12px;color:#D3E2CB;max-width:24ch;font-size:17px;line-height:1.4}
 /* servicios */
 .serv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:6vw;padding-block:clamp(72px,9vw,140px)}
-.serv .foto{position:sticky;top:96px;height:calc(100vh - 140px);max-height:760px;overflow:hidden;background:var(--hoja);margin-top:48px}
-.serv .foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .3s}
-.serv .foto img.on{opacity:1}
+.serv>div{display:flex;flex-direction:column}
+.serv .foto{width:100%;flex:1 1 0;min-height:420px;object-fit:cover;margin-top:40px}
 .serv li{padding:30px 0;border-top:2px solid var(--tinta)}
 .serv li:last-child{border-bottom:2px solid var(--tinta)}
 .serv h3{font-size:clamp(30px,3.5vw,54px);font-stretch:80%;font-weight:800;line-height:1;letter-spacing:-.01em}
@@ -141,7 +140,7 @@ body{font-size:17px}
 .hero video,.hero .pos{object-position:43% 30%}
 .cif dl{grid-template-columns:1fr 1fr;padding-block:46px 54px}
 .serv{grid-template-columns:minmax(0,1fr);gap:28px}
-.serv .foto{display:none}
+.serv .foto{flex:none;min-height:0;aspect-ratio:4/3;object-position:50% 25%;margin-top:26px}
 .serv li{padding:22px 0}
 .mos{grid-template-columns:minmax(0,1fr);gap:44px 0;margin-top:40px}
 .mos article:nth-child(n),.mos article:last-child:nth-child(odd){display:block;grid-column:1;margin-top:0}
@@ -157,7 +156,7 @@ body{font-size:17px}
 .con{grid-template-columns:minmax(0,1fr)}.con .iz{min-height:480px}
 }
 @media(max-width:560px){form{grid-template-columns:minmax(0,1fr)}.fila .btn{width:100%}.pas ol{grid-template-columns:minmax(0,1fr);gap:22px}.pas li{display:grid;grid-template-columns:58px minmax(0,1fr)}.pas .num{grid-row:1/3;font-size:64px}.pas h3{margin:0}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero video{display:none}.serv .foto img{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero video{display:none}}
 
 h1,h2,.num,.gr{font-stretch:92%;font-weight:700;letter-spacing:-.025em;line-height:1}
 h2{font-size:clamp(38px,4.8vw,76px)}

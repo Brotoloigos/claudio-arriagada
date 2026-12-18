@@ -51,9 +51,6 @@ content:
       - name: descripcion
         label: Descripción
         type: text
-      - name: foto
-        label: Foto
-        type: image
 
   - name: proyectos
     label: Proyectos

@@ -40,7 +40,7 @@
 <section class="cif" aria-label="Experiencia"><dl class="w">{% for c in site.data.cifras %}<div><dt class="num">{{ c.numero | escape }}</dt><dd>{{ c.texto | escape }}</dd></div>{% endfor %}</dl></section>
 
 <section id="servicios" class="w serv">
-<div><h2>Servicios</h2><div class="foto" aria-hidden="true">{% for s in site.data.servicios %}<img src="{{ s.foto | default: "/img/subidas/portada.jpg" | relative_url }}" alt="" loading="lazy"{% if forloop.first %} class="on"{% endif %}>{% endfor %}</div></div>
+<div><h2>Servicios</h2><img class="foto" src="{{ '/img/v2/servicios.jpg' | relative_url }}" alt="Claudio Arriagada explica la poda en un huerto de arándanos" loading="lazy"></div>
 <ul>{% for s in site.data.servicios %}<li><h3>{{ s.titulo | escape }}</h3><p>{{ s.descripcion | escape }}</p></li>{% endfor %}</ul>
 </section>
 
@@ -110,10 +110,6 @@
 
   var top=document.querySelector('.top');function fija(){top.classList.toggle('fija',scrollY>40||mn.classList.contains('open'))}
   addEventListener('scroll',fija,{passive:true});mb.addEventListener('click',fija);fija();
-  var ft=[].slice.call(document.querySelectorAll('.foto img')),li=[].slice.call(document.querySelectorAll('.serv li'));
-  function ver(i){ft.forEach(function(x,k){x.classList.toggle('on',k===i)})}
-  li.forEach(function(x,i){x.addEventListener('mouseenter',function(){ver(i)})});
-  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)ver(li.indexOf(e.target))})},{rootMargin:'-45% 0px -45% 0px'});li.forEach(function(x){io.observe(x)})}
 
   var q=document.getElementById('f');
   q.addEventListener('submit',function(e){
