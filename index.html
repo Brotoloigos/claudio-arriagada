@@ -1,7 +1,6 @@
 ---
 ---
 {%- assign g = site.data.general -%}
-{%- assign meses = "ene,feb,mar,abr,may,jun,jul,ago,sep,oct,nov,dic" | split: "," -%}
 {%- assign wa = g.telefono | remove: "+" | remove: " " | remove: "-" -%}
 <!doctype html>
 <html lang="es">
@@ -18,130 +17,68 @@
 <meta property="og:description" content="{{ g.bajada | escape }}">
 <meta property="og:url" content="{{ '/' | absolute_url }}">
 <meta property="og:image" content="{{ '/img/subidas/portada-ancha.jpg' | absolute_url }}">
-<meta name="theme-color" content="#1F3A29">
+<meta name="theme-color" content="#1B3626">
 <link rel="icon" href="{{ '/assets/icono.svg' | relative_url }}" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{{ '/assets/estilo.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ '/assets/sitio.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Claudio Arriagada Bustamante","jobTitle":"Ingeniero Agrónomo","alumniOf":"Universidad Austral de Chile","url":{{ '/' | absolute_url | jsonify }},"image":{{ g.retrato | absolute_url | jsonify }},"telephone":{{ g.telefono | jsonify }},"email":{{ g.correo | jsonify }},"knowsAbout":{{ g.especialidades | jsonify }}}</script>
 </head>
 <body>
-
-<header><div class="w"><nav aria-label="Principal">
-<a class="brand" href="#inicio"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="#2E6B3F" stroke-width="2" aria-hidden="true"><path d="M16 29V13"/><path d="M16 17c0-6 4-10 11-10 0 7-4 11-11 10z"/><path d="M16 21c0-5-3-8-9-8 0 5 3 8 9 8z"/></svg>Claudio Arriagada</a>
-<button class="mb" type="button" aria-expanded="false" aria-controls="menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menú</button>
-<div class="links" id="menu"><a href="#servicios">Servicios</a><a href="#proyectos">Proyectos</a>{% if site.data.videos.size > 0 %}<a href="#videos">Videos</a>{% endif %}<a href="#sobre-mi">Sobre mí</a>{% if site.data.charlas.size > 0 %}<a href="#charlas">Prensa</a>{% endif %}<a class="btn" href="#contacto">Contacto</a></div>
-</nav></div></header>
-
+<header class="top"><nav class="w" aria-label="Principal"><a class="marca" href="#inicio">Claudio Arriagada</a>
+<button class="mb" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
+<div class="lk" id="menu"><a href="#servicios">Servicios</a><a href="#proyectos">Proyectos</a><a href="#videos">Videos</a><a href="#sobre-mi">Sobre mí</a><a class="btn" href="#contacto">Contacto</a></div></nav></header>
 <main>
-<section id="inicio" class="w hero">
-<div class="txt">
-<h1>{% include t.html v=g.titular %}</h1>
-<p class="lead">{% include t.html v=g.bajada %}</p>
-<div class="row"><a class="btn" href="#contacto">Agenda una visita</a><a class="ghost" href="#proyectos">Ver proyectos</a></div>
-<p class="zona">{% include t.html v=g.zona %}</p>
-</div>
-<div class="scene">
-{% if g.foto_portada and g.foto_portada != "" %}<img class="cover" src="{{ g.foto_portada | relative_url }}" alt="Claudio Arriagada en un vivero de arándanos, con una planta en las manos" fetchpriority="high">{% endif %}
-</div>
+<section class="hero" id="inicio">
+<img class="pos" src="{{ '/img/v2/portada.jpg' | relative_url }}" alt="Claudio Arriagada enseña a podar arándanos en el huerto" fetchpriority="high">
+<video src="{{ '/img/v2/portada.mp4' | relative_url }}" autoplay muted loop playsinline aria-hidden="true" tabindex="-1"></video>
+<div class="w"><h1>{{ g.titular | escape }}</h1>
+<div><p>{{ g.bajada | escape }}</p><a class="btn" href="#contacto">Agenda una visita</a></div></div>
 </section>
 
-{% if site.data.cifras.size > 0 %}<section class="cifras" aria-label="Experiencia"><div class="w"><dl>
-{% for c in site.data.cifras %}<div><dt>{{ c.numero | escape }}</dt><dd>{{ c.texto | escape }}</dd></div>
-{% endfor %}</dl></div></section>{% endif %}
+<section class="cif" aria-label="Experiencia"><dl class="w">{% for c in site.data.cifras %}<div><dt class="num">{{ c.numero | escape }}</dt><dd>{{ c.texto | escape }}</dd></div>{% endfor %}</dl></section>
 
-<section id="servicios" class="band white"><div class="w">
-<div class="head"><h2>Servicios</h2><p>Asesoría puntual o acompañamiento por temporada, según el tamaño y la etapa de tu proyecto.</p></div>
-<div class="grid">
-{% for s in site.data.servicios %}<div class="card"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2E6B3F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ site.data.iconos[s.icono] | default: site.data.iconos.hoja }}"/></svg></div><h3>{% include t.html v=s.titulo %}</h3><p>{% include t.html v=s.descripcion %}</p></div>
-{% endfor %}
-</div>
+<section id="servicios" class="w serv">
+<div><h2>Servicios</h2><div class="foto" aria-hidden="true">{% for s in site.data.servicios %}<img src="{{ s.foto | default: "/img/subidas/portada.jpg" | relative_url }}" alt="" loading="lazy"{% if forloop.first %} class="on"{% endif %}>{% endfor %}</div></div>
+<ul>{% for s in site.data.servicios %}<li><h3>{{ s.titulo | escape }}</h3><p>{{ s.descripcion | escape }}</p></li>{% endfor %}</ul>
+</section>
+
+<section id="proyectos">
+<div class="proy"><div class="w"><h2>Proyectos</h2>
+<div class="mos">{% for p in site.data.proyectos %}{% unless p.titulo contains "Los Cortes" %}<article><img src="{{ p.foto | relative_url }}" alt="" loading="lazy"><h3 class="gr">{{ p.titulo | escape }}</h3><p class="lugar">{{ p.cultivo | escape }}, {{ p.comuna | escape }}</p><p class="d">{{ p.resumen | escape }}</p>{% if p.enlace and p.enlace != "" %}{% if p.enlace contains "drive.google.com" or p.enlace contains "youtu" %}<a class="mas" data-video="{{ p.titulo | escape }}" href="{{ p.enlace }}" target="_blank" rel="noopener">Ver el video</a>{% else %}<a class="mas" href="{{ p.enlace }}" target="_blank" rel="noopener">Visitar el sitio</a>{% endif %}{% endif %}</article>{% endunless %}{% endfor %}</div></div></div>
+{% for p in site.data.proyectos %}{% if p.titulo contains "Los Cortes" %}<div class="ancha"><img src="{{ '/img/v2/lilium.jpg' | relative_url }}" alt="Campo de lilium en flor en Los Cortes, Paillaco" loading="lazy"><div class="w"><h3 class="gr">{{ p.titulo | escape }}</h3><p><span class="lugar">{{ p.cultivo | escape }}, {{ p.comuna | escape }}.</span> {{ p.resumen | escape }}</p></div></div>{% endif %}{% endfor %}
+<div class="tira" tabindex="0" role="region" aria-label="Fotos en terreno">{% for f in site.data.galeria %}<figure><img src="{{ f.foto | relative_url }}" alt="" loading="lazy"><figcaption>{{ f.texto | escape }}</figcaption></figure>{% endfor %}</div><div class="fin"></div>
+</section>
+
+<section id="videos" class="vid"><div class="w"><h2>Videos técnicos</h2>
+<div class="vg">{% for v in site.data.videos %}{% if forloop.first %}<a class="v1" data-video="{{ v.titulo | escape }}" href="{{ v.enlace }}" target="_blank" rel="noopener"><span class="th"><img src="{{ '/img/v2/hileras.jpg' | relative_url }}" alt="" loading="lazy"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#fff"/><path d="M19 15l15 9-15 9z" fill="#1B3626"/></svg></span><b class="gr">{{ v.titulo | escape }}</b><span class="t">{{ v.resumen | escape }} {{ v.duracion }} min</span></a><ul class="vl">{% else %}<li><a data-video="{{ v.titulo | escape }}" href="{{ v.enlace }}" target="_blank" rel="noopener"><span class="th"><img src="{{ v.foto | relative_url }}" alt="" loading="lazy"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#fff"/><path d="M19 15l15 9-15 9z" fill="#1B3626"/></svg></span><span><b>{{ v.titulo | escape }}</b><span class="t">{{ v.duracion }} min</span></span></a></li>{% endif %}{% endfor %}</ul></div>
 </div></section>
 
-<section id="proyectos" class="band"><div class="w">
-<div class="head"><h2>Proyectos</h2><p>Huertos, sistemas de riego y programas de capacitación en el sur de Chile.</p></div>
-<div class="grid">
-{% for p in site.data.proyectos %}<article class="proj"><div class="ph">{% if p.foto and p.foto != "" %}<img src="{{ p.foto | relative_url }}" alt="{{ p.titulo | escape }}" loading="lazy">{% endif %}</div>
-<p class="cat">{% include t.html v=p.cultivo %}{% if p.comuna and p.comuna != "" %} · {% include t.html v=p.comuna %}{% endif %}</p>
-<h3 class="pt">{% include t.html v=p.titulo %}</h3>
-<p class="desc">{% include t.html v=p.resumen %}</p>
-{% if p.enlace and p.enlace != "" %}{% if p.enlace contains "drive.google.com" or p.enlace contains "youtu" %}<a class="more" data-video="{{ p.titulo | escape }}" href="{{ p.enlace }}" target="_blank" rel="noopener">Ver el video</a>{% else %}<a class="more" href="{{ p.enlace }}" target="_blank" rel="noopener">Visitar el sitio</a>{% endif %}{% endif %}</article>
-{% endfor %}
-</div>
-{% if site.data.galeria.size > 0 %}<h3 class="sub">En terreno</h3>
-<div class="gal">{% for f in site.data.galeria %}<figure><img src="{{ f.foto | relative_url }}" alt="{{ f.texto | escape }}" loading="lazy"><figcaption>{{ f.texto | escape }}</figcaption></figure>
-{% endfor %}</div>{% endif %}
-</div></section>
+<section id="sobre-mi"><div class="yo"><img src="{{ g.retrato | relative_url }}" alt="Claudio Arriagada en terreno, con paneles solares al fondo" loading="lazy"><div class="tx"><h2>Sobre mí</h2>
+{% assign parrafos = g.sobre_mi | newline_to_br | split: "<br />" %}{% for p in parrafos %}{% assign q = p | strip %}{% if q != "" %}<p>{{ q | escape | replace: "Volcanes Patagonia SpA", '<a href="https://volcanespatagonia.cl/" target="_blank" rel="noopener">Volcanes Patagonia SpA</a>' }}</p>{% endif %}{% endfor %}</div></div>
+<div class="w tray"><h3 class="gr">Trayectoria</h3><ul>{% for t in site.data.trayectoria %}<li><span>{{ t.periodo | escape }}</span><b>{% if t.enlace and t.enlace != "" %}<a href="{{ t.enlace }}" target="_blank" rel="noopener">{{ t.lugar | escape }}</a>{% else %}{{ t.lugar | escape }}{% endif %}</b><span>{{ t.cargo | escape }}</span></li>{% endfor %}</ul></div>
+{% if site.data.charlas.size > 0 %}<div class="w pr"><h3 class="gr">En la prensa</h3>{% assign charlas = site.data.charlas | sort: "fecha", "first" | reverse %}{% for c in charlas %}<a href="{{ c.enlace }}" target="_blank" rel="noopener"><span>{{ c.fecha | date: "%Y" }}</span><span><b>{{ c.titulo | escape }}</b><span>{{ c.lugar | escape }}</span></span></a>{% endfor %}</div>{% endif %}
+</section>
 
-{% if site.data.videos.size > 0 %}<section id="videos" class="band white"><div class="w">
-<div class="head"><h2>Videos técnicos</h2><p>Labores del huerto explicadas paso a paso, para que las uses con tu equipo.</p></div>
-<div class="vids">
-{% for v in site.data.videos %}<a class="vid" data-video="{{ v.titulo | escape }}" href="{{ v.enlace }}" target="_blank" rel="noopener"><span class="th">{% if v.foto and v.foto != "" %}<img src="{{ v.foto | relative_url }}" alt="" loading="lazy">{% endif %}<svg class="play" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#16231B" fill-opacity=".78"/><path d="M19 15l15 9-15 9z" fill="#fff"/></svg>{% if v.duracion and v.duracion != "" %}<span class="dur">{{ v.duracion }}</span>{% endif %}</span><span class="vt">{{ v.titulo | escape }}</span><span class="desc">{{ v.resumen | escape }}</span></a>
-{% endfor %}
-</div>
-</div></section>{% endif %}
+<section class="pas"><img src="{{ '/img/v2/hileras.jpg' | relative_url }}" alt="" loading="lazy"><div class="w"><h2>Cómo trabajamos</h2><ol>
+<li><div class="num" aria-hidden="true">1</div><h3>Conversamos</h3><p>Me cuentas tu idea o problema y vemos si puedo ayudarte.</p></li>
+<li><div class="num" aria-hidden="true">2</div><h3>Visito tu campo</h3><p>Recorro el terreno y reviso suelo, agua y condiciones del lugar.</p></li>
+<li><div class="num" aria-hidden="true">3</div><h3>Te propongo un plan</h3><p>Con alcance, etapas y costo.</p></li>
+<li><div class="num" aria-hidden="true">4</div><h3>Te acompaño</h3><p>En la ejecución y en las decisiones de cada temporada.</p></li></ol></div></section>
 
-<section id="sobre-mi" class="band dark"><div class="w about">
-{% if g.retrato and g.retrato != "" %}<img class="port" src="{{ g.retrato | relative_url }}" alt="Claudio Arriagada en terreno, con paneles solares al fondo" width="800" height="1000" loading="lazy">{% endif %}
-<div class="bio">
-<h2>Sobre mí</h2>
-{% assign parrafos = g.sobre_mi | newline_to_br | split: "<br />" %}{% for p in parrafos %}{% assign q = p | strip %}{% if q != "" %}<p>{{ q | escape | replace: "Volcanes Patagonia SpA", '<a href="https://volcanespatagonia.cl/" target="_blank" rel="noopener">Volcanes Patagonia SpA</a>' }}</p>{% endif %}{% endfor %}
-<div class="chips">{% for e in g.especialidades %}<span>{{ e | escape }}</span>{% endfor %}</div>
-</div>
-{% if site.data.trayectoria.size > 0 %}<div class="tray"><h3>Trayectoria</h3><ul>
-{% for t in site.data.trayectoria %}<li><span class="per">{{ t.periodo | escape }}</span><span><b>{% if t.enlace and t.enlace != "" %}<a href="{{ t.enlace }}" target="_blank" rel="noopener">{{ t.lugar | escape }}</a>{% else %}{{ t.lugar | escape }}{% endif %}</b><br>{{ t.cargo | escape }}</span></li>
-{% endfor %}</ul></div>{% endif %}
-</div></section>
-
-{% if site.data.charlas.size > 0 %}<section id="charlas" class="band white"><div class="w">
-<div class="head"><h2>Charlas y prensa</h2></div>
-<div class="talks">
-{% assign charlas = site.data.charlas | sort: "fecha", "first" | reverse %}
-{% for c in charlas %}<article class="talk">{% if c.foto and c.foto != "" %}<img src="{{ c.foto | relative_url }}" alt="" loading="lazy">{% endif %}<div class="in">
-<div class="top"><span class="type">{{ c.tipo | default: "Charla" }}</span>{% if c.fecha and c.fecha != "" %}{% assign mi = c.fecha | date: "%-m" | minus: 1 %}<span>{{ meses[mi] }} {{ c.fecha | date: "%Y" }}</span>{% endif %}</div>
-<h3>{% include t.html v=c.titulo %}</h3>
-{% if c.lugar and c.lugar != "" %}<p class="where">{% include t.html v=c.lugar %}</p>{% endif %}
-{% if c.resumen and c.resumen != "" %}<p class="desc">{% include t.html v=c.resumen %}</p>{% endif %}
-{% if c.enlace and c.enlace != "" %}<a class="more" href="{{ c.enlace }}" target="_blank" rel="noopener">{% if c.tipo == "Entrevista" or c.tipo == "Nota de prensa" %}Leer la nota{% elsif c.tipo == "Radio" or c.tipo == "Podcast" %}Escuchar{% else %}Ver{% endif %}</a>{% endif %}
-</div></article>
-{% endfor %}
-</div>
-</div></section>{% endif %}
-
-<section class="band"><div class="w">
-<div class="head"><h2>Cómo trabajamos</h2></div>
-<ol class="steps">
-<li class="step"><b>1</b><h3>Primera conversación</h3><p>Me cuentas tu idea o problema y vemos si puedo ayudarte.</p></li>
-<li class="step"><b>2</b><h3>Visita al campo</h3><p>Recorro el terreno y reviso suelo, agua y condiciones del lugar.</p></li>
-<li class="step"><b>3</b><h3>Propuesta</h3><p>Recibes un plan de trabajo con alcance, etapas y costo.</p></li>
-<li class="step"><b>4</b><h3>Acompañamiento</h3><p>Te acompaño en la ejecución y en las decisiones de cada temporada.</p></li>
-</ol>
-</div></section>
-
-<section id="contacto" class="band white"><div class="w contact">
-<div class="datos">
-<h2>Conversemos de tu campo</h2>
-<p class="lead">Cuéntame qué quieres plantar o qué problema tienes.</p>
-{% if g.telefono and g.telefono != "" %}<p><span>Teléfono y WhatsApp</span><a href="https://wa.me/{{ wa }}" target="_blank" rel="noopener">{{ g.telefono | escape }}</a></p>{% endif %}
-{% if g.correo and g.correo != "" %}<p><span>Correo</span><a href="mailto:{{ g.correo | escape }}">{{ g.correo | escape }}</a></p>{% endif %}
-</div>
+<section id="contacto" class="con"><div class="iz"><img src="{{ '/img/v2/hojas.jpg' | relative_url }}" alt="" loading="lazy"><div><h2>Conversemos de tu campo</h2><p>{{ g.zona | escape }}</p><a href="https://wa.me/{{ wa }}" target="_blank" rel="noopener">{{ g.telefono | escape }}</a><a href="mailto:{{ g.correo | escape }}">{{ g.correo | escape }}</a></div></div>
 <form id="f" data-wa="{{ wa }}" data-correo="{{ g.correo | escape }}">
 <label for="n">Nombre<input id="n" name="Nombre" autocomplete="name" required></label>
 <label for="c">Comuna del campo<input id="c" name="Comuna" placeholder="Ej. Osorno"></label>
 <label for="s">Servicio<select id="s" name="Servicio"><option value="">Elige uno</option>{% for s in site.data.servicios %}<option>{{ s.titulo | escape }}</option>{% endfor %}<option>Otro</option></select></label>
 <label for="h">Superficie aproximada<input id="h" name="Superficie" placeholder="Ej. 3 ha"></label>
-<label for="m" class="full">Mensaje<textarea id="m" name="Mensaje" rows="4" required placeholder="Qué quieres plantar, en qué etapa estás, qué te preocupa"></textarea></label>
-<div class="full row"><button class="btn" type="submit" value="wa">Enviar por WhatsApp</button><button class="ghost" type="submit" value="correo">Enviar por correo</button></div>
-<p class="full nota">Se abre tu WhatsApp o tu correo con el mensaje escrito. Solo falta que lo envíes.</p>
-</form>
-</div></section>
+<label for="m" class="full">Mensaje<textarea id="m" name="Mensaje" rows="5" required placeholder="Qué quieres plantar, en qué etapa estás, qué te preocupa"></textarea></label>
+<div class="full fila"><button class="btn" type="submit" value="wa">Enviar por WhatsApp</button><button class="btn cl" type="submit" value="correo">Enviar por correo</button></div>
+<p class="full nota">Se abre tu WhatsApp o tu correo con el mensaje escrito. Solo falta que lo envíes.</p></form></section>
 </main>
-
-<footer><div class="w"><span>© {{ site.time | date: "%Y" }} Claudio Arriagada · Ingeniero Agrónomo</span><span>{% if g.instagram and g.instagram != "" %}<a href="{{ g.instagram }}">Instagram</a> · {% endif %}{% if g.linkedin and g.linkedin != "" %}<a href="{{ g.linkedin }}">LinkedIn</a>{% endif %}</span></div></footer>
-
-<dialog id="vd" aria-labelledby="vdt"><div class="vh"><b id="vdt"></b><button type="button" id="vx" aria-label="Cerrar video">Cerrar</button></div><div class="vf"></div></dialog>
-
+<footer><div class="w">© {{ site.time | date: "%Y" }} Claudio Arriagada, ingeniero agrónomo</div></footer>
+<dialog id="vd" aria-labelledby="vdt"><div class="vh"><b id="vdt"></b><button type="button" id="vx">Cerrar</button></div><div class="vf"></div></dialog>
 <script>
 (function(){
   var d=document.getElementById('vd'),f=d.querySelector('.vf'),t=document.getElementById('vdt');
@@ -166,6 +103,13 @@
   mn.addEventListener('click',function(e){if(e.target.closest('a'))menu(false)});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&mn.classList.contains('open')){menu(false);mb.focus()}});
   document.addEventListener('click',function(e){if(!e.target.closest('nav'))menu(false)});
+
+  var top=document.querySelector('.top');function fija(){top.classList.toggle('fija',scrollY>40||mn.classList.contains('open'))}
+  addEventListener('scroll',fija,{passive:true});mb.addEventListener('click',fija);fija();
+  var ft=[].slice.call(document.querySelectorAll('.foto img')),li=[].slice.call(document.querySelectorAll('.serv li'));
+  function ver(i){ft.forEach(function(x,k){x.classList.toggle('on',k===i)})}
+  li.forEach(function(x,i){x.addEventListener('mouseenter',function(){ver(i)})});
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)ver(li.indexOf(e.target))})},{rootMargin:'-45% 0px -45% 0px'});li.forEach(function(x){io.observe(x)})}
 
   var q=document.getElementById('f');
   q.addEventListener('submit',function(e){

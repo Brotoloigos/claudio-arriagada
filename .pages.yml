@@ -19,10 +19,6 @@ content:
       - name: zona
         label: Zona de atención
         type: string
-      - name: foto_portada
-        label: Foto de portada
-        description: Ideal una foto suya en terreno, horizontal. Si queda vacía, se muestra un dibujo de campo.
-        type: image
       - name: retrato
         label: Foto de "Sobre mí"
         description: Retrato vertical (4 de ancho por 5 de alto).
@@ -41,12 +37,6 @@ content:
         label: Teléfono o WhatsApp
         description: "Ejemplo: +56 9 1234 5678"
         type: string
-      - name: instagram
-        label: Instagram (enlace completo)
-        type: string
-      - name: linkedin
-        label: LinkedIn (enlace completo)
-        type: string
 
   - name: servicios
     label: Servicios
@@ -61,19 +51,9 @@ content:
       - name: descripcion
         label: Descripción
         type: text
-      - name: icono
-        label: Dibujo
-        type: select
-        options:
-          values:
-            - { value: grafico, label: Gráfico de barras }
-            - { value: suelo, label: Suelo }
-            - { value: gota, label: Gota de agua }
-            - { value: calendario, label: Calendario }
-            - { value: hoja, label: Hoja }
-            - { value: escudo, label: Escudo (calidad) }
-            - { value: planta, label: Planta }
-            - { value: tractor, label: Tractor }
+      - name: foto
+        label: Foto
+        type: image
 
   - name: proyectos
     label: Proyectos
