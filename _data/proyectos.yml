@@ -1,15 +1,36 @@
-- titulo: Dirección técnica de huerto piloto
+- titulo: Fertirriego con energía solar
+  cultivo: Riego
+  comuna: Comunidad Chada
+  resumen: Casetas de fertirriego equipadas con paneles solares, tablero con variador de frecuencia y estanques de mezcla.
+  foto: /img/subidas/proyecto-chada.jpg
+  enlace: ""
+- titulo: Riego tecnificado en Lautaro
+  cultivo: Riego
+  comuna: Lautaro
+  resumen: Red de tuberías enterradas con arranques y válvulas, caseta de riego y estanque. Proyecto de 2025.
+  foto: /img/subidas/proyecto-lautaro.jpg
+  enlace: ""
+- titulo: Plan de alta especialización en berries
+  cultivo: Arándanos, frambuesas y otros berries
+  comuna: Región de Los Ríos
+  resumen: Seis parcelas demostrativas en Lanco, Los Lagos, Paillaco, La Unión, Lago Ranco y Río Bueno, y capacitación de 20 profesionales. Lo ejecutó Global Berries entre 2014 y 2015 para la Corporación Regional de Desarrollo Productivo.
+  foto: /img/subidas/video-global.jpg
+  enlace: https://drive.google.com/file/d/19vASYpQ8o4HAx-2asJ5bIXf7IwfIrFnu/view
+- titulo: Huerto y packing de Apiarándanos
+  cultivo: Arándanos
+  comuna: Región de Los Ríos
+  resumen: Gerencia de un huerto de 15 hectáreas y de su packing de exportación entre 2007 y 2024, con manejo agroecológico.
+  foto: /img/subidas/proyecto-arandanos.jpg
+  enlace: ""
+- titulo: Sociedad Agrícola Los Cortes
+  cultivo: Frambuesas y lilium
+  comuna: Paillaco
+  resumen: Campo propio de 6 hectáreas en el sector Ropulli, con frambuesas, flores de corte y vivero, riego por goteo y aspersión desde pozo profundo.
+  foto: /img/subidas/proyecto-los-cortes.jpg
+  enlace: ""
+- titulo: Volcanes Patagonia SpA
   cultivo: Frambuesas
   comuna: Río Bueno
-  resumen: "[Superficie, problema inicial, intervención y resultado]"
-  foto: ""
-- titulo: "[Título del proyecto]"
-  cultivo: Avellanos
-  comuna: Mulchén
-  resumen: "[Superficie, problema inicial, intervención y resultado]"
-  foto: ""
-- titulo: "[Título del proyecto]"
-  cultivo: "[Cultivo]"
-  comuna: "[Comuna]"
-  resumen: "[Superficie, problema inicial, intervención y resultado]"
-  foto: ""
+  resumen: Socio a cargo de la dirección técnica de un huerto piloto de 3 hectáreas, con riego por goteo y monitoreo de suelo.
+  foto: /img/subidas/proyecto-volcanes.jpg
+  enlace: https://volcanespatagonia.cl/

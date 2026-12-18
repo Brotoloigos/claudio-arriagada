@@ -1,8 +1,10 @@
-# Configuración del sitio (no hace falta tocarlo desde el panel)
+# Configuración del sitio (no hace falta tocarla desde el panel)
 title: Claudio Arriagada · Ingeniero Agrónomo
-baseurl: "/claudio-arriagada"   # al usar claudioarriagada.cl, dejar ""
+# Al activar el dominio: url "https://claudioarriagadaconsultor.cl", baseurl "", indexar true
+# y crear el archivo CNAME con claudioarriagadaconsultor.cl
 url: "https://brotoloigos.github.io"
-propuesta: true                 # muestra la franja de "propuesta"; poner false al publicar
+baseurl: "/claudio-arriagada"
+indexar: false
 lang: es
 exclude:
   - README.md

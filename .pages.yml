@@ -98,6 +98,10 @@ content:
       - name: foto
         label: Foto
         type: image
+      - name: enlace
+        label: Enlace (opcional)
+        description: Un video de YouTube o Drive, o la página del proyecto.
+        type: string
 
   - name: charlas
     label: Charlas y prensa
@@ -131,3 +135,43 @@ content:
       - name: foto
         label: Foto (opcional)
         type: image
+
+  - name: videos
+    label: Videos técnicos
+    type: file
+    path: _data/videos.yml
+    list: true
+    fields:
+      - { name: titulo, label: Título, type: string, required: true }
+      - { name: resumen, label: Resumen, type: text }
+      - { name: enlace, label: Enlace de YouTube o Drive, type: string, required: true, description: "Si es de Drive, debe estar compartido con cualquier persona que tenga el enlace." }
+      - { name: foto, label: Imagen de portada, type: image }
+      - { name: duracion, label: Duración, type: string, description: "Ejemplo: 2:30" }
+
+  - name: galeria
+    label: Fotos en terreno
+    type: file
+    path: _data/galeria.yml
+    list: true
+    fields:
+      - { name: foto, label: Foto, type: image, required: true }
+      - { name: texto, label: Texto bajo la foto, type: string }
+
+  - name: trayectoria
+    label: Trayectoria
+    type: file
+    path: _data/trayectoria.yml
+    list: true
+    fields:
+      - { name: periodo, label: Período, type: string, description: "Ejemplo: 2014 – hoy" }
+      - { name: lugar, label: Empresa o institución, type: string, required: true }
+      - { name: cargo, label: Cargo, type: string }
+
+  - name: cifras
+    label: Cifras destacadas
+    type: file
+    path: _data/cifras.yml
+    list: true
+    fields:
+      - { name: numero, label: Número, type: string, required: true }
+      - { name: texto, label: Texto, type: string }

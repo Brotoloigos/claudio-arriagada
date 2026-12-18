@@ -1,21 +1,21 @@
-- titulo: "[Título de la ponencia]"
-  tipo: Ponencia
-  lugar: "[Seminario, congreso o institución]"
-  fecha: ""
-  enlace: ""
-  resumen: "[Una o dos frases sobre el tema]"
+- titulo: "Lonquimay Frutícola: la producción de cerezas en la cordillera"
+  tipo: Nota de prensa
+  lugar: Araucanía Sin Fronteras
+  fecha: 2023-04-10
+  enlace: https://araucaniasinfronteras.cl/lonquimay-fruticola-el-milagro-de-la-produccion-de-cerezas-en-la-cordillera/
+  resumen: Sobre la asesoría de Global Berries a la Cooperativa We Kimun y a agricultores de La Araucanía.
   foto: ""
-- titulo: "[Título de la entrevista o nota]"
-  tipo: Entrevista
-  lugar: "[Radio, diario o canal]"
-  fecha: ""
-  enlace: ""
-  resumen: "[Una o dos frases sobre el tema]"
+- titulo: Los desafíos en la industria del arándano
+  tipo: Nota de prensa
+  lugar: Noticias Los Ríos
+  fecha: 2018-03-02
+  enlace: https://www.noticiaslosrios.cl/2018/03/02/los-desafios-la-industria-del-arandano-producir-mas-kilos-al-costo/
+  resumen: Cambio de variedades y aumento de rendimiento, como gerente de Apiarándanos.
   foto: ""
-- titulo: "[Título de la presentación]"
-  tipo: Presentación
-  lugar: "[Evento o agrupación]"
-  fecha: ""
-  enlace: ""
-  resumen: "[Una o dos frases sobre el tema]"
+- titulo: Gira comercial de productores de arándanos a Alemania
+  tipo: Nota de prensa
+  lugar: Fomento Los Ríos
+  fecha: 2017-10-06
+  enlace: https://www.fomentolosrios.gob.cl/noticias/productores-de-arandanos-realizaran-gira-comercial-a-alemania/
+  resumen: Visita a un importador en Duisburg y a la feria Anuga de Colonia, como director del proyecto exportador.
   foto: ""
