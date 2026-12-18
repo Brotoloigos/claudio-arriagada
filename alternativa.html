@@ -40,9 +40,9 @@ permalink: /alternativa/
 </section>
 
 <section id="proyectos">
-{% for p in site.data.proyectos %}{% if p.titulo contains "Los Cortes" %}<div class="ancha"><img src="{{ '/img/v2/lilium.jpg' | relative_url }}" alt="Campo de lilium en flor en Los Cortes, Paillaco" loading="lazy"><div class="w"><h3 class="gr">{{ p.titulo | escape }}</h3><p><span class="lugar">{{ p.cultivo | escape }}, {{ p.comuna | escape }}.</span> {{ p.resumen | escape }}</p></div></div>{% endif %}{% endfor %}
 <div class="proy"><div class="w"><h2>Proyectos</h2>
 <div class="mos">{% for p in site.data.proyectos %}{% unless p.titulo contains "Los Cortes" %}<article><img src="{{ p.foto | relative_url }}" alt="" loading="lazy"><h3 class="gr">{{ p.titulo | escape }}</h3><p class="lugar">{{ p.cultivo | escape }}, {{ p.comuna | escape }}</p><p class="d">{{ p.resumen | escape }}</p>{% if p.enlace and p.enlace != "" %}{% if p.enlace contains "drive.google.com" or p.enlace contains "youtu" %}<a class="mas" data-video="{{ p.titulo | escape }}" href="{{ p.enlace }}" target="_blank" rel="noopener">Ver el video</a>{% else %}<a class="mas" href="{{ p.enlace }}" target="_blank" rel="noopener">Visitar el sitio</a>{% endif %}{% endif %}</article>{% endunless %}{% endfor %}</div></div></div>
+{% for p in site.data.proyectos %}{% if p.titulo contains "Los Cortes" %}<div class="ancha"><img src="{{ '/img/v2/lilium.jpg' | relative_url }}" alt="Campo de lilium en flor en Los Cortes, Paillaco" loading="lazy"><div class="w"><h3 class="gr">{{ p.titulo | escape }}</h3><p><span class="lugar">{{ p.cultivo | escape }}, {{ p.comuna | escape }}.</span> {{ p.resumen | escape }}</p></div></div>{% endif %}{% endfor %}
 <div class="tira" tabindex="0" role="region" aria-label="Fotos en terreno">{% for f in site.data.galeria %}<figure><img src="{{ f.foto | relative_url }}" alt="" loading="lazy"><figcaption>{{ f.texto | escape }}</figcaption></figure>{% endfor %}</div><div class="fin"></div>
 </section>
 
