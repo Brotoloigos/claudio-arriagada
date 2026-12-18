@@ -30,7 +30,8 @@
 
 <header><div class="w"><nav aria-label="Principal">
 <a class="brand" href="#inicio"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="#2E6B3F" stroke-width="2" aria-hidden="true"><path d="M16 29V13"/><path d="M16 17c0-6 4-10 11-10 0 7-4 11-11 10z"/><path d="M16 21c0-5-3-8-9-8 0 5 3 8 9 8z"/></svg>Claudio Arriagada</a>
-<div class="links"><a href="#servicios">Servicios</a><a href="#proyectos">Proyectos</a>{% if site.data.videos.size > 0 %}<a href="#videos">Videos</a>{% endif %}<a href="#sobre-mi">Sobre mí</a>{% if site.data.charlas.size > 0 %}<a href="#charlas">Prensa</a>{% endif %}<a class="btn" href="#contacto">Contacto</a></div>
+<button class="mb" type="button" aria-expanded="false" aria-controls="menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menú</button>
+<div class="links" id="menu"><a href="#servicios">Servicios</a><a href="#proyectos">Proyectos</a>{% if site.data.videos.size > 0 %}<a href="#videos">Videos</a>{% endif %}<a href="#sobre-mi">Sobre mí</a>{% if site.data.charlas.size > 0 %}<a href="#charlas">Prensa</a>{% endif %}<a class="btn" href="#contacto">Contacto</a></div>
 </nav></div></header>
 
 <main>
@@ -82,7 +83,7 @@
 </div></section>{% endif %}
 
 <section id="sobre-mi" class="band dark"><div class="w about">
-{% if g.retrato and g.retrato != "" %}<img class="port" src="{{ g.retrato | relative_url }}" alt="Retrato de Claudio Arriagada" width="800" height="800" loading="lazy">{% endif %}
+{% if g.retrato and g.retrato != "" %}<img class="port" src="{{ g.retrato | relative_url }}" alt="Claudio Arriagada en terreno, con paneles solares al fondo" width="800" height="1000" loading="lazy">{% endif %}
 <div class="bio">
 <h2>Sobre mí</h2>
 {% assign parrafos = g.sobre_mi | newline_to_br | split: "<br />" %}{% for p in parrafos %}{% assign q = p | strip %}{% if q != "" %}<p>{% include t.html v=q %}</p>{% endif %}{% endfor %}
@@ -128,7 +129,7 @@
 <form id="f" data-wa="{{ wa }}" data-correo="{{ g.correo | escape }}">
 <label for="n">Nombre<input id="n" name="Nombre" autocomplete="name" required></label>
 <label for="c">Comuna del campo<input id="c" name="Comuna" placeholder="Ej. Osorno"></label>
-<label for="s">Servicio<select id="s" name="Servicio">{% for s in site.data.servicios %}<option>{{ s.titulo | escape }}</option>{% endfor %}<option>Otro</option></select></label>
+<label for="s">Servicio<select id="s" name="Servicio"><option value="">Elige uno</option>{% for s in site.data.servicios %}<option>{{ s.titulo | escape }}</option>{% endfor %}<option>Otro</option></select></label>
 <label for="h">Superficie aproximada<input id="h" name="Superficie" placeholder="Ej. 3 ha"></label>
 <label for="m" class="full">Mensaje<textarea id="m" name="Mensaje" rows="4" required placeholder="Qué quieres plantar, en qué etapa estás, qué te preocupa"></textarea></label>
 <div class="full row"><button class="btn" type="submit" value="wa">Enviar por WhatsApp</button><button class="ghost" type="submit" value="correo">Enviar por correo</button></div>
@@ -137,7 +138,7 @@
 </div></section>
 </main>
 
-<footer><div class="w"><span>© {{ site.time | date: "%Y" }} Claudio Arriagada · Ingeniero Agrónomo</span><span>{% if g.instagram and g.instagram != "" %}<a href="{{ g.instagram }}">Instagram</a> · {% endif %}{% if g.linkedin and g.linkedin != "" %}<a href="{{ g.linkedin }}">LinkedIn</a> · {% endif %}<a href="https://app.pagescms.org" rel="nofollow">Editar el sitio</a></span></div></footer>
+<footer><div class="w"><span>© {{ site.time | date: "%Y" }} Claudio Arriagada · Ingeniero Agrónomo</span><span>{% if g.instagram and g.instagram != "" %}<a href="{{ g.instagram }}">Instagram</a> · {% endif %}{% if g.linkedin and g.linkedin != "" %}<a href="{{ g.linkedin }}">LinkedIn</a>{% endif %}</span></div></footer>
 
 <dialog id="vd" aria-labelledby="vdt"><div class="vh"><b id="vdt"></b><button type="button" id="vx" aria-label="Cerrar video">Cerrar</button></div><div class="vf"></div></dialog>
 
@@ -158,6 +159,13 @@
   document.getElementById('vx').addEventListener('click',function(){d.close()});
   d.addEventListener('click',function(e){if(e.target===d)d.close()});
   d.addEventListener('close',function(){f.replaceChildren()});
+
+  var mb=document.querySelector('.mb'),mn=document.getElementById('menu');
+  function menu(a){mn.classList.toggle('open',a);mb.setAttribute('aria-expanded',a);}
+  mb.addEventListener('click',function(){menu(mb.getAttribute('aria-expanded')!=='true')});
+  mn.addEventListener('click',function(e){if(e.target.closest('a'))menu(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&mn.classList.contains('open')){menu(false);mb.focus()}});
+  document.addEventListener('click',function(e){if(!e.target.closest('nav'))menu(false)});
 
   var q=document.getElementById('f');
   q.addEventListener('submit',function(e){

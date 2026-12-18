@@ -25,7 +25,7 @@ content:
         type: image
       - name: retrato
         label: Foto de "Sobre mí"
-        description: Retrato cuadrado.
+        description: Retrato vertical (4 de ancho por 5 de alto).
         type: image
       - name: sobre_mi
         label: Texto "Sobre mí"
