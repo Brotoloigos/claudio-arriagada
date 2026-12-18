@@ -2,9 +2,9 @@
 title: Claudio Arriagada · Ingeniero Agrónomo
 # Al activar el dominio: url "https://claudioarriagadaconsultor.cl", baseurl "", indexar true
 # y crear el archivo CNAME con claudioarriagadaconsultor.cl
-url: "https://brotoloigos.github.io"
-baseurl: "/claudio-arriagada"
-indexar: false
+url: "https://claudioarriagadaconsultor.cl"
+baseurl: ""
+indexar: true
 lang: es
 exclude:
   - README.md
