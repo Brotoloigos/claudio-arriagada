@@ -1,0 +1,120 @@
+---
+permalink: /intermedia/
+---
+{%- assign g = site.data.general -%}
+{%- assign wa = g.telefono | remove: "+" | remove: " " | remove: "-" -%}
+{%- assign i = '/img/subidas/' -%}
+{%- assign fotos = "video-primera-poda.jpg,terreno-bombeo.jpg,proyecto-chada.jpg,terreno-camellones.jpg,terreno-tranque.jpg,proyecto-arandanos.jpg" | split: "," -%}
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Claudio Arriagada · Ingeniero Agrónomo · Berries, frutales y riego</title>
+<meta name="description" content="{{ g.bajada | escape }}">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1B3626">
+<link rel="icon" href="{{ '/assets/icono.svg' | relative_url }}" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ '/assets/medio.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+</head>
+<body>
+<header class="top"><nav class="w" aria-label="Principal"><a class="marca" href="#inicio">Claudio Arriagada</a>
+<button class="mb" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
+<div class="lk" id="menu"><a href="#servicios">Servicios</a><a href="#proyectos">Proyectos</a><a href="#videos">Videos</a><a href="#sobre-mi">Sobre mí</a><a class="btn" href="#contacto">Contacto</a></div></nav></header>
+<main>
+<section class="hero" id="inicio">
+<img class="pos" src="{{ '/img/v2/portada.jpg' | relative_url }}" alt="Claudio Arriagada enseña a podar arándanos en el huerto" fetchpriority="high">
+<video src="{{ '/img/v2/portada.mp4' | relative_url }}" autoplay muted loop playsinline aria-hidden="true" tabindex="-1"></video>
+<div class="w"><h1>Que tu campo produzca mejor</h1>
+<div><p>Ingeniero agrónomo especialista en berries, frutales y riego. Más de 25 años trabajando en terreno en el sur de Chile.</p><a class="btn" href="#contacto">Agenda una visita</a></div></div>
+</section>
+
+<section class="cif" aria-label="Experiencia"><dl class="w">{% for c in site.data.cifras %}<div><dt class="num">{{ c.numero | escape }}</dt><dd>{{ c.texto | escape }}</dd></div>{% endfor %}</dl></section>
+
+<section id="servicios" class="w serv">
+<div><h2>Servicios</h2><div class="foto" aria-hidden="true">{% for f in fotos %}<img src="{{ i | append: f | relative_url }}" alt="" loading="lazy"{% if forloop.first %} class="on"{% endif %}>{% endfor %}</div></div>
+<ul>{% for s in site.data.servicios %}<li><h3>{{ s.titulo | escape }}</h3><p>{{ s.descripcion | escape }}</p></li>{% endfor %}</ul>
+</section>
+
+<section id="proyectos">
+<div class="proy"><div class="w"><h2>Proyectos</h2>
+<div class="mos">{% for p in site.data.proyectos %}{% unless p.titulo contains "Los Cortes" %}<article><img src="{{ p.foto | relative_url }}" alt="" loading="lazy"><h3 class="gr">{{ p.titulo | escape }}</h3><p class="lugar">{{ p.cultivo | escape }}, {{ p.comuna | escape }}</p><p class="d">{{ p.resumen | escape }}</p>{% if p.enlace and p.enlace != "" %}{% if p.enlace contains "drive.google.com" or p.enlace contains "youtu" %}<a class="mas" data-video="{{ p.titulo | escape }}" href="{{ p.enlace }}" target="_blank" rel="noopener">Ver el video</a>{% else %}<a class="mas" href="{{ p.enlace }}" target="_blank" rel="noopener">Visitar el sitio</a>{% endif %}{% endif %}</article>{% endunless %}{% endfor %}</div></div></div>
+{% for p in site.data.proyectos %}{% if p.titulo contains "Los Cortes" %}<div class="ancha"><img src="{{ '/img/v2/lilium.jpg' | relative_url }}" alt="Campo de lilium en flor en Los Cortes, Paillaco" loading="lazy"><div class="w"><h3 class="gr">{{ p.titulo | escape }}</h3><p><span class="lugar">{{ p.cultivo | escape }}, {{ p.comuna | escape }}.</span> {{ p.resumen | escape }}</p></div></div>{% endif %}{% endfor %}
+<div class="tira" tabindex="0" role="region" aria-label="Fotos en terreno">{% for f in site.data.galeria %}<figure><img src="{{ f.foto | relative_url }}" alt="" loading="lazy"><figcaption>{{ f.texto | escape }}</figcaption></figure>{% endfor %}</div><div class="fin"></div>
+</section>
+
+<section id="videos" class="vid"><div class="w"><h2>Videos técnicos</h2>
+<div class="vg">{% for v in site.data.videos %}{% if forloop.first %}<a class="v1" data-video="{{ v.titulo | escape }}" href="{{ v.enlace }}" target="_blank" rel="noopener"><span class="th"><img src="{{ '/img/v2/hileras.jpg' | relative_url }}" alt="" loading="lazy"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#fff"/><path d="M19 15l15 9-15 9z" fill="#1B3626"/></svg></span><b class="gr">{{ v.titulo | escape }}</b><span class="t">{{ v.resumen | escape }} {{ v.duracion }} min</span></a><ul class="vl">{% else %}<li><a data-video="{{ v.titulo | escape }}" href="{{ v.enlace }}" target="_blank" rel="noopener"><span class="th"><img src="{{ v.foto | relative_url }}" alt="" loading="lazy"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#fff"/><path d="M19 15l15 9-15 9z" fill="#1B3626"/></svg></span><span><b>{{ v.titulo | escape }}</b><span class="t">{{ v.duracion }} min</span></span></a></li>{% endif %}{% endfor %}</ul></div>
+</div></section>
+
+<section id="sobre-mi"><div class="yo"><img src="{{ g.retrato | relative_url }}" alt="Claudio Arriagada en terreno, con paneles solares al fondo" loading="lazy"><div class="tx"><h2>Sobre mí</h2>
+{% assign parrafos = g.sobre_mi | newline_to_br | split: "<br />" %}{% for p in parrafos %}{% assign q = p | strip %}{% if q != "" %}<p>{{ q | escape }}</p>{% endif %}{% endfor %}</div></div>
+<div class="w tray"><h3 class="gr">Trayectoria</h3><ul>{% for t in site.data.trayectoria %}<li><span>{{ t.periodo | escape }}</span><b>{{ t.lugar | escape }}</b><span>{{ t.cargo | escape }}</span></li>{% endfor %}</ul></div>
+{% if site.data.charlas.size > 0 %}<div class="w pr"><h3 class="gr">En la prensa</h3>{% assign charlas = site.data.charlas | sort: "fecha", "first" | reverse %}{% for c in charlas %}<a href="{{ c.enlace }}" target="_blank" rel="noopener"><span>{{ c.fecha | date: "%Y" }}</span><span><b>{{ c.titulo | escape }}</b><span>{{ c.lugar | escape }}</span></span></a>{% endfor %}</div>{% endif %}
+</section>
+
+<section class="pas"><img src="{{ '/img/v2/hileras.jpg' | relative_url }}" alt="" loading="lazy"><div class="w"><h2>Cómo trabajamos</h2><ol>
+<li><div class="num" aria-hidden="true">1</div><h3>Conversamos</h3><p>Me cuentas tu idea o problema y vemos si puedo ayudarte.</p></li>
+<li><div class="num" aria-hidden="true">2</div><h3>Visito tu campo</h3><p>Recorro el terreno y reviso suelo, agua y condiciones del lugar.</p></li>
+<li><div class="num" aria-hidden="true">3</div><h3>Te propongo un plan</h3><p>Con alcance, etapas y costo.</p></li>
+<li><div class="num" aria-hidden="true">4</div><h3>Te acompaño</h3><p>En la ejecución y en las decisiones de cada temporada.</p></li></ol></div></section>
+
+<section id="contacto" class="con"><div class="iz"><img src="{{ '/img/v2/hojas.jpg' | relative_url }}" alt="" loading="lazy"><div><h2>Conversemos de tu campo</h2><p>Escríbeme por WhatsApp o por correo.</p><a href="https://wa.me/{{ wa }}" target="_blank" rel="noopener">{{ g.telefono | escape }}</a><a href="mailto:{{ g.correo | escape }}">{{ g.correo | escape }}</a></div></div>
+<form id="f" data-wa="{{ wa }}" data-correo="{{ g.correo | escape }}">
+<label for="n">Nombre<input id="n" name="Nombre" autocomplete="name" required></label>
+<label for="c">Comuna del campo<input id="c" name="Comuna" placeholder="Ej. Osorno"></label>
+<label for="s">Servicio<select id="s" name="Servicio"><option value="">Elige uno</option>{% for s in site.data.servicios %}<option>{{ s.titulo | escape }}</option>{% endfor %}<option>Otro</option></select></label>
+<label for="h">Superficie aproximada<input id="h" name="Superficie" placeholder="Ej. 3 ha"></label>
+<label for="m" class="full">Mensaje<textarea id="m" name="Mensaje" rows="5" required placeholder="Qué quieres plantar, en qué etapa estás, qué te preocupa"></textarea></label>
+<div class="full fila"><button class="btn" type="submit" value="wa">Enviar por WhatsApp</button><button class="btn cl" type="submit" value="correo">Enviar por correo</button></div>
+<p class="full nota">Se abre tu WhatsApp o tu correo con el mensaje escrito. Solo falta que lo envíes.</p></form></section>
+</main>
+<footer><div class="w">© {{ site.time | date: "%Y" }} Claudio Arriagada, ingeniero agrónomo</div></footer>
+<dialog id="vd" aria-labelledby="vdt"><div class="vh"><b id="vdt"></b><button type="button" id="vx">Cerrar</button></div><div class="vf"></div></dialog>
+<script>
+(function(){
+  var d=document.getElementById('vd'),f=d.querySelector('.vf'),t=document.getElementById('vdt');
+  function incrustar(u){
+    var m=u.match(/drive\.google\.com\/file\/d\/([\w-]+)/); if(m) return 'https://drive.google.com/file/d/'+m[1]+'/preview';
+    m=u.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/|embed\/))([\w-]+)/); if(m) return 'https://www.youtube-nocookie.com/embed/'+m[1]+'?autoplay=1';
+    return null;
+  }
+  document.querySelectorAll('[data-video]').forEach(function(a){a.addEventListener('click',function(e){
+    var s=incrustar(a.href); if(!s||!d.showModal||e.ctrlKey||e.metaKey) return;
+    e.preventDefault(); t.textContent=a.dataset.video;
+    var i=document.createElement('iframe'); i.src=s; i.title=a.dataset.video; i.allow='autoplay; fullscreen'; i.allowFullscreen=true;
+    f.replaceChildren(i); d.showModal();
+  });});
+  document.getElementById('vx').addEventListener('click',function(){d.close()});
+  d.addEventListener('click',function(e){if(e.target===d)d.close()});
+  d.addEventListener('close',function(){f.replaceChildren()});
+
+  var mb=document.querySelector('.mb'),mn=document.getElementById('menu');
+  function menu(a){mn.classList.toggle('open',a);mb.setAttribute('aria-expanded',a);}
+  mb.addEventListener('click',function(){menu(mb.getAttribute('aria-expanded')!=='true')});
+  mn.addEventListener('click',function(e){if(e.target.closest('a'))menu(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&mn.classList.contains('open')){menu(false);mb.focus()}});
+  document.addEventListener('click',function(e){if(!e.target.closest('nav'))menu(false)});
+
+  var top=document.querySelector('.top');function fija(){top.classList.toggle('fija',scrollY>40||mn.classList.contains('open'))}
+  addEventListener('scroll',fija,{passive:true});mb.addEventListener('click',fija);fija();
+  var ft=[].slice.call(document.querySelectorAll('.foto img')),li=[].slice.call(document.querySelectorAll('.serv li'));
+  function ver(i){ft.forEach(function(x,k){x.classList.toggle('on',k===i)})}
+  li.forEach(function(x,i){x.addEventListener('mouseenter',function(){ver(i)})});
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)ver(li.indexOf(e.target))})},{rootMargin:'-45% 0px -45% 0px'});li.forEach(function(x){io.observe(x)})}
+
+  var q=document.getElementById('f');
+  q.addEventListener('submit',function(e){
+    e.preventDefault();
+    var txt='Hola Claudio, te escribo desde tu sitio web.\n';
+    new FormData(q).forEach(function(v,k){v=String(v).trim(); if(v) txt+='\n'+k+': '+v;});
+    if(e.submitter&&e.submitter.value==='correo') location.href='mailto:'+q.dataset.correo+'?subject='+encodeURIComponent('Consulta desde el sitio web')+'&body='+encodeURIComponent(txt);
+    else window.open('https://wa.me/'+q.dataset.wa+'?text='+encodeURIComponent(txt),'_blank','noopener');
+  });
+})();
+</script>
+</body>
+</html>
