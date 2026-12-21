@@ -130,12 +130,20 @@
   document.querySelectorAll('[data-servicio]').forEach(function(a){a.addEventListener('click',function(){sv.value=a.dataset.servicio;if(sv.selectedIndex<0)sv.selectedIndex=0;});});
   var ws=document.querySelector('.wsp');
   if('IntersectionObserver' in window){var ve=new Set();var io=new IntersectionObserver(function(es){es.forEach(function(x){x.isIntersecting?ve.add(x.target):ve.delete(x.target)});ws.hidden=ve.size>0;});io.observe(document.getElementById('inicio'));io.observe(document.getElementById('contacto'));}
+  /* En Android se llama a la app directamente: asi abre aunque el telefono tenga desactivado "abrir enlaces compatibles". Sin WhatsApp instalado, cae en wa.me */
+  function abreWa(u){
+    if(!/Android/i.test(navigator.userAgent)) return false;
+    var x=new URL(u),t=x.searchParams.get('text');
+    location.href='intent://send?phone='+x.pathname.slice(1)+(t?'&text='+encodeURIComponent(t):'')+'#Intent;scheme=whatsapp;S.browser_fallback_url='+encodeURIComponent(u)+';end';
+    return true;
+  }
+  document.querySelectorAll('a[href^="https://wa.me/"]').forEach(function(a){a.addEventListener('click',function(e){if(abreWa(a.href))e.preventDefault()})});
   q.addEventListener('submit',function(e){
     e.preventDefault();
     var txt='Hola Claudio, te escribo desde tu sitio web.\n';
     new FormData(q).forEach(function(v,k){v=String(v).trim(); if(v) txt+='\n'+k+': '+v;});
     if(e.submitter&&e.submitter.value==='correo') location.href='mailto:'+q.dataset.correo+'?subject='+encodeURIComponent('Consulta desde el sitio web')+'&body='+encodeURIComponent(txt);
-    else window.open('https://wa.me/'+q.dataset.wa+'?text='+encodeURIComponent(txt),'_blank','noopener');
+    else{var u='https://wa.me/'+q.dataset.wa+'?text='+encodeURIComponent(txt); if(!abreWa(u)) window.open(u,'_blank','noopener');}
   });
 })();
 </script>
