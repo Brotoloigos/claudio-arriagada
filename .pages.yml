@@ -111,6 +111,7 @@ content:
         type: text
       - name: foto
         label: Foto (opcional)
+        description: Con foto sale destacada arriba; sin foto queda en la lista.
         type: image
 
   - name: videos
@@ -153,3 +154,35 @@ content:
     fields:
       - { name: numero, label: Número, type: string, required: true }
       - { name: texto, label: Texto, type: string }
+
+  - name: material
+    label: Material para descargar
+    type: file
+    path: _data/material.yml
+    list: true
+    fields:
+      - { name: titulo, label: Título, type: string, required: true }
+      - { name: resumen, label: Resumen, type: text }
+      - { name: detalle, label: Páginas y año, type: string, description: "Ejemplo: 6 páginas, 2021" }
+      - { name: archivo, label: Enlace al PDF, type: string, required: true, description: "Un enlace de Drive compartido con cualquier persona, o un archivo de la carpeta /docs." }
+      - { name: foto, label: Imagen de la portada, type: image }
+
+  - name: huerto
+    label: Un huerto en cuatro fotos
+    type: file
+    path: _data/huerto.yml
+    list: true
+    fields:
+      - { name: fecha, label: Mes y año, type: string, required: true }
+      - { name: texto, label: Texto, type: string }
+      - { name: foto, label: Foto cuadrada, type: image, required: true }
+
+  - name: ferias
+    label: Ferias y visitas afuera
+    type: file
+    path: _data/ferias.yml
+    list: true
+    fields:
+      - { name: lugar, label: Lugar y año, type: string, required: true }
+      - { name: texto, label: Texto, type: string }
+      - { name: foto, label: Foto cuadrada, type: image, required: true }
