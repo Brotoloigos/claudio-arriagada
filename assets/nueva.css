@@ -1,6 +1,6 @@
 /* Versión "el año del huerto" (diciembre de 2026) */
 :root{color-scheme:light;--campo:#14532D;--campo2:#0E3F22;--brote:#CFE5A6;--pasto:#EDF4E1;--tinta:#13251A;--gris:#48594D;--linea:#BFD0B4;--fruta:#A8123A;
---invierno:#2C4A5E;--primavera:#3B6B1E;--verano:#A8123A;--otono:#8A4B12}
+--invierno:var(--campo2);--primavera:var(--campo2);--verano:var(--campo2);--otono:var(--campo2)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
@@ -38,7 +38,9 @@ h2{font-size:clamp(34px,4vw,62px);line-height:1.06}
 .tem article.on{flex-grow:6.5}
 .invierno{--c:var(--invierno)}.primavera{--c:var(--primavera)}.verano{--c:var(--verano)}.otono{--c:var(--otono)}
 .tem img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.tem .invierno img{object-position:46% 30%}.tem .verano img{object-position:60% 100%}
+.tem .invierno img{object-position:46% 30%}.tem .verano img{object-position:52% 60%}
+.tem img{transition:filter .4s}.tem article:not(.on) img{filter:saturate(.55) brightness(.92)}
+.tem article+article{border-left:1px solid rgba(255,255,255,.28)}
 .tem button{position:absolute;inset:0;width:100%;border:0;background:none;cursor:pointer;display:flex;align-items:flex-end;padding:0;font:700 clamp(17px,1.45vw,23px) Besley,Georgia,serif;letter-spacing:-.01em;color:#fff}
 .tem button::before{content:"";position:absolute;inset:auto 0 0;height:62px;background:var(--c);z-index:0;transition:height .2s}
 .tem article:not(.on) button:hover::before{height:76px}
@@ -171,6 +173,7 @@ body{font-size:17px}
 .tem{flex-direction:column;min-height:0}
 .tem article{flex:none;height:62px;transition:height .45s cubic-bezier(.3,.7,.2,1)}
 .tem article.on{height:460px}
+.tem article+article{border-left:0}.tem article{border-top:1px solid rgba(255,255,255,.22)}
 .tem article:not(.on) img{opacity:0}
 .tem button,.tem article button{justify-content:flex-start;padding-inline:max(4vw,18px);font-size:21px}
 .tem article:not(.on) button::after{content:"";margin-left:auto;align-self:center;width:11px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:translateY(-3px) rotate(45deg)}

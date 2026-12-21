@@ -37,7 +37,7 @@ sitemap: false
 
 <section class="cif w" aria-label="Experiencia"><dl>{% for c in site.data.cifras %}<div><dt>{{ c.numero | escape }}</dt><dd>{{ c.texto | escape }}</dd></div>{% endfor %}</dl></section>
 
-<section id="servicios" class="serv"><img src="{{ '/img/v3/servicios.jpg' | relative_url }}" alt="Cosecha de arándanos en un huerto del sur" width="1100" height="1400" loading="lazy" decoding="async">
+<section id="servicios" class="serv"><img src="{{ '/img/v2/servicios.jpg' | relative_url }}" alt="Racimo de arándanos maduros en la planta" width="1100" height="1400" loading="lazy" decoding="async">
 <div><h2>En qué te puedo ayudar</h2><ul>{% for s in site.data.servicios %}<li><h3><a href="#contacto" data-servicio="{{ s.titulo | escape }}">{{ s.titulo | escape }}</a></h3><p>{{ s.descripcion | escape }}</p></li>{% endfor %}</ul></div></section>
 
 <section id="proyectos" class="proy w"><h2>Proyectos</h2>
