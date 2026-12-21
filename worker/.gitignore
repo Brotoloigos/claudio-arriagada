@@ -3,3 +3,4 @@ public/
 .wrangler/
 semilla.sql
 pruebas/tmp/
+pruebas/dev.log
