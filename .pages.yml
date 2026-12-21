@@ -126,15 +126,6 @@ content:
       - { name: foto, label: Imagen de portada, type: image }
       - { name: duracion, label: Duración, type: string, description: "Ejemplo: 2:30" }
 
-  - name: galeria
-    label: Fotos en terreno
-    type: file
-    path: _data/galeria.yml
-    list: true
-    fields:
-      - { name: foto, label: Foto, type: image, required: true }
-      - { name: texto, label: Texto bajo la foto, type: string }
-
   - name: trayectoria
     label: Trayectoria
     type: file
@@ -186,3 +177,18 @@ content:
       - { name: lugar, label: Lugar y año, type: string, required: true }
       - { name: texto, label: Texto, type: string }
       - { name: foto, label: Foto cuadrada, type: image, required: true }
+
+  - name: temporadas
+    label: Portada, las cuatro estaciones
+    type: file
+    path: _data/temporadas.yml
+    list: true
+    fields:
+      - { name: id, label: "Código interno (no cambiar)", type: string, required: true }
+      - { name: nombre, label: Estación, type: string, required: true }
+      - { name: meses, label: Meses, type: string }
+      - { name: labor, label: Labor principal, type: string, required: true }
+      - { name: texto, label: Texto, type: text }
+      - { name: enlace, label: Sección a la que lleva, type: string, description: "Ejemplo: #videos, #material, #servicios o #contacto" }
+      - { name: boton, label: Texto del enlace, type: string }
+      - { name: foto, label: Foto, type: image }
