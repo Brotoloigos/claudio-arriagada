@@ -1,0 +1,32 @@
+- id: invierno
+  nombre: Invierno
+  meses: Junio a agosto
+  labor: Poda y plantación de frutales
+  texto: Se sacan las cañas que ya dieron fruta y se plantan los frutales a raíz desnuda.
+  enlace: "#videos"
+  boton: Ver videos de poda
+  foto: /img/v3/invierno.jpg
+- id: primavera
+  nombre: Primavera
+  meses: Septiembre a noviembre
+  labor: Plantación de frambuesas
+  texto: Se planta sobre malla, con el goteo ya probado, y se parte con el nitrógeno.
+  enlace: "#material"
+  boton: Descargar los protocolos
+  foto: /img/v3/primavera.jpg
+- id: verano
+  nombre: Verano
+  meses: Diciembre a febrero
+  labor: Cosecha
+  texto: La fruta se saca cada dos o tres días, en las horas frescas de la mañana, y pasa rápido a la sombra o al frío.
+  enlace: "#contacto"
+  boton: Agenda una visita
+  foto: /img/v3/verano.jpg
+- id: otono
+  nombre: Otoño
+  meses: Marzo a mayo
+  labor: Segunda cosecha y suelo
+  texto: Las variedades remontantes vuelven a dar fruta, y se aplica la cal que el suelo necesita.
+  enlace: "#servicios"
+  boton: Ver los servicios
+  foto: /img/v3/otono.jpg
