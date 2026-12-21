@@ -1,0 +1,496 @@
+{
+ "general": {
+  "titular": "Que tu campo produzca mejor",
+  "bajada": "Ingeniero agrónomo especialista en berries, frutales y riego, con más de 25 años en terreno. Atiendo campos desde Los Ángeles hasta Puerto Montt.",
+  "foto_servicios": "/img/v2/servicios.jpg",
+  "foto_charlas": "/img/v3/charla.jpg",
+  "huerto_titulo": "De la tierra a la cosecha en quince meses",
+  "huerto_texto": "Un huerto de frambuesas en la Región de Los Ríos, visita a visita.",
+  "sobre_mi": "Soy Claudio Arriagada Bustamante, ingeniero agrónomo titulado con distinción en la Universidad Austral de Chile (1997) y perito agrícola del Instituto Adolfo Matthei de Osorno.\n\nPartí asesorando proyectos agrícolas de comunidades indígenas, y desde entonces he trabajado con empresas, cooperativas y productores independientes. Durante 17 años gerencié el huerto y el packing de Apiarándanos, de la cooperativa Apicoop, y dirijo mi propia consultora, Global Berries.\n\nTambién produzco: en Sociedad Agrícola Los Cortes cultivamos frambuesas y flores de corte en Paillaco, así que conozco el trabajo desde el lado del agricultor. Además soy socio fundador de Volcanes Patagonia SpA, un proyecto de frambuesas en Río Bueno.",
+  "retrato": "/img/subidas/retrato-terreno.jpg",
+  "telefono": "+56 9 7139 8986",
+  "correo": "claudio.arriagada@globalberries.cl",
+  "zona": "Atiendo desde Los Ángeles hasta Puerto Montt"
+ },
+ "charlas": [
+  {
+   "id": "ch1",
+   "titulo": "Estrategias de establecimiento de frambuesa",
+   "fecha": "2026-12-16",
+   "lugar": "Pucopio, San Juan de la Costa, con el PDTI",
+   "tipo": "Charla",
+   "resumen": "Jornada con 17 participantes y entrega de una cartilla de manejo del frambueso."
+  },
+  {
+   "id": "ch2",
+   "titulo": "Cuidados y manejos de pre y poscosecha de berries",
+   "fecha": "2026-11-11",
+   "lugar": "Día de campo de la Cooperativa Agrícola Newen al Sur, Freire",
+   "tipo": "Charla",
+   "resumen": "Inicio de la temporada 2026-2027 de la cooperativa."
+  },
+  {
+   "id": "ch3",
+   "titulo": "Demostración de un robot para cortar pasto",
+   "fecha": "2026-10-22",
+   "lugar": "Freire",
+   "foto": "/img/subidas/charla-robot.jpg",
+   "tipo": "Presentación",
+   "resumen": "Prueba en terreno con productores de la zona."
+  },
+  {
+   "id": "ch4",
+   "titulo": "Iniciación de actividades y planificación financiera",
+   "fecha": "2025-10-21",
+   "lugar": "Capacitación para pequeños productores y cooperativas",
+   "tipo": "Charla"
+  },
+  {
+   "id": "ch5",
+   "titulo": "Jornada sobre bioestimulantes",
+   "fecha": "2025-08-29",
+   "lugar": "Freire",
+   "foto": "/img/subidas/charla-bioestimulantes.jpg",
+   "tipo": "Charla",
+   "resumen": "Preparación de suelo y manejo del huerto, con agricultores de la zona."
+  },
+  {
+   "id": "ch6",
+   "titulo": "Seminario en Galvarino",
+   "fecha": "2025-08-11",
+   "lugar": "Encuentro con agricultores de la comuna",
+   "tipo": "Presentación"
+  },
+  {
+   "id": "ch7",
+   "titulo": "Gira técnica Lanco – Osorno",
+   "fecha": "2025-07-26",
+   "lugar": "Lanco y Osorno",
+   "foto": "/img/subidas/gira-lanco-osorno.jpg",
+   "tipo": "Presentación",
+   "resumen": "Visita con agricultores a huertos, salas de riego y plantas de proceso."
+  },
+  {
+   "id": "ch8",
+   "titulo": "Estrategias de establecimiento de frambuesa",
+   "fecha": "2025-05-09",
+   "lugar": "1er Seminario Frambueseros Costa Araucanía, Teodoro Schmidt",
+   "foto": "/img/subidas/charla-teodoro-schmidt.jpg",
+   "tipo": "Ponencia"
+  },
+  {
+   "id": "ch9",
+   "titulo": "Lonquimay Frutícola: la producción de cerezas en la cordillera",
+   "fecha": "2023-04-10",
+   "lugar": "Araucanía Sin Fronteras",
+   "enlace": "https://araucaniasinfronteras.cl/lonquimay-fruticola-el-milagro-de-la-produccion-de-cerezas-en-la-cordillera/",
+   "tipo": "Nota de prensa",
+   "resumen": "Sobre la asesoría de Global Berries a la Cooperativa We Kimun y a agricultores de La Araucanía."
+  },
+  {
+   "id": "ch10",
+   "titulo": "Los desafíos en la industria del arándano",
+   "fecha": "2018-03-02",
+   "lugar": "Noticias Los Ríos",
+   "enlace": "https://www.noticiaslosrios.cl/2018/03/02/los-desafios-la-industria-del-arandano-producir-mas-kilos-al-costo/",
+   "tipo": "Nota de prensa",
+   "resumen": "Cambio de variedades y aumento de rendimiento, como gerente de Apiarándanos."
+  },
+  {
+   "id": "ch11",
+   "titulo": "Gira comercial de productores de arándanos a Alemania",
+   "fecha": "2017-10-06",
+   "lugar": "Fomento Los Ríos",
+   "enlace": "https://www.fomentolosrios.gob.cl/noticias/productores-de-arandanos-realizaran-gira-comercial-a-alemania/",
+   "tipo": "Nota de prensa",
+   "resumen": "Visita a un importador en Duisburg y a la feria Anuga de Colonia, como director del proyecto exportador."
+  }
+ ],
+ "proyectos": [
+  {
+   "id": "pr1",
+   "titulo": "Frambuesas con la Cooperativa Newen al Sur",
+   "foto": "/img/subidas/proyecto-freire.jpg",
+   "cultivo": "Frambuesas",
+   "comuna": "Freire",
+   "resumen": "Asesoría en terreno a 41 agricultores por el programa Alianzas Productivas de INDAP, con visitas a cada huerto, charlas y giras técnicas."
+  },
+  {
+   "id": "pr2",
+   "titulo": "Huerto y packing de Apiarándanos",
+   "foto": "/img/subidas/proyecto-arandanos.jpg",
+   "cultivo": "Arándanos",
+   "comuna": "Región de Los Ríos",
+   "resumen": "Gerencia de un huerto de 15 hectáreas y de su packing de exportación entre 2007 y 2024, con manejo agroecológico."
+  },
+  {
+   "id": "pr3",
+   "titulo": "Asesorando una plantación en Freire",
+   "foto": "/img/subidas/proyecto-plantacion-freire.jpg",
+   "cultivo": "Frambuesas",
+   "comuna": "Freire",
+   "resumen": "Tres hectáreas en cuatro cuarteles, diseñadas para 33.000 plantas. Se preparó el suelo en agosto y se plantó en la primavera de 2026."
+  },
+  {
+   "id": "pr4",
+   "titulo": "Riego tecnificado en Lautaro",
+   "foto": "/img/subidas/proyecto-lautaro.jpg",
+   "cultivo": "Riego",
+   "comuna": "Lautaro",
+   "resumen": "Red de tuberías enterradas con arranques y válvulas, caseta de riego y estanque. Proyecto de 2025."
+  },
+  {
+   "id": "pr5",
+   "titulo": "Fertirriego con energía solar",
+   "foto": "/img/subidas/proyecto-chada.jpg",
+   "cultivo": "Riego",
+   "comuna": "Comunidad Chada",
+   "resumen": "Casetas de fertirriego equipadas con paneles solares, tablero con variador de frecuencia y estanques de mezcla."
+  },
+  {
+   "id": "pr6",
+   "titulo": "Plan de alta especialización en berries",
+   "foto": "/img/subidas/proyecto-plan-berries.jpg",
+   "cultivo": "Arándanos, frambuesas y otros berries",
+   "comuna": "Región de Los Ríos",
+   "resumen": "Seis parcelas demostrativas en Lanco, Los Lagos, Paillaco, La Unión, Lago Ranco y Río Bueno, y capacitación de 20 profesionales. Lo ejecutó Global Berries entre 2014 y 2015 para la Corporación Regional de Desarrollo Productivo.",
+   "enlace": "https://drive.google.com/file/d/19vASYpQ8o4HAx-2asJ5bIXf7IwfIrFnu/view"
+  },
+  {
+   "id": "pr7",
+   "titulo": "Frambuesas en Los Sauces",
+   "foto": "/img/subidas/proyecto-los-sauces.jpg",
+   "cultivo": "Frambuesas",
+   "comuna": "Los Sauces",
+   "resumen": "Establecimiento de huertos con agricultores de la comunidad Cacique Pailacar en 2020, por el convenio INDAP-IICA."
+  },
+  {
+   "id": "pr8",
+   "titulo": "Volcanes Patagonia SpA",
+   "foto": "/img/subidas/proyecto-volcanes.jpg",
+   "cultivo": "Frambuesas",
+   "comuna": "Río Bueno",
+   "resumen": "Socio fundador, a cargo de la dirección técnica de un huerto piloto de 3 hectáreas, hoy en etapa de proyecto.",
+   "enlace": "https://volcanespatagonia.cl/"
+  },
+  {
+   "id": "pr9",
+   "titulo": "Sociedad Agrícola Los Cortes",
+   "foto": "/img/subidas/proyecto-los-cortes.jpg",
+   "cultivo": "Frambuesas y lilium",
+   "comuna": "Paillaco",
+   "resumen": "Campo propio de 6 hectáreas en el sector Ropulli, con frambuesas, flores de corte y vivero, riego por goteo y aspersión desde pozo profundo."
+  }
+ ],
+ "videos": [
+  {
+   "id": "vi1",
+   "enlace": "https://drive.google.com/file/d/1TVZAEOv4BRnwEk6GxG2OLjCI8AYPOURo/view",
+   "titulo": "Cómo plantar frambuesas sobre cubierta antimaleza",
+   "foto": "/img/v2/hileras.jpg",
+   "duracion": "4:15",
+   "resumen": "Distancias, fertilizante de entrega lenta y plantación paso a paso."
+  },
+  {
+   "id": "vi2",
+   "enlace": "https://drive.google.com/file/d/1PB0mO7WXWwN0F36ZL4W_jEcUOKr9SU4g/view",
+   "titulo": "Propagación de plantas por estaca",
+   "foto": "/img/subidas/video-propagacion.jpg",
+   "duracion": "5:46",
+   "resumen": "El proceso completo, con maqui como ejemplo."
+  },
+  {
+   "id": "vi3",
+   "enlace": "https://drive.google.com/file/d/1SMyBVl5YUWi8GVsA36BwYSuZ2PKPPvzG/view",
+   "titulo": "Poda de frambuesas",
+   "foto": "/img/subidas/video-poda-framb.jpg",
+   "duracion": "2:16",
+   "resumen": "Qué cañas sacar, cuántas dejar por metro y cómo trenzarlas."
+  },
+  {
+   "id": "vi4",
+   "enlace": "https://drive.google.com/file/d/11_Z10i38EsXeMG6ZB66Z6M2Hbamw-MGW/view",
+   "titulo": "Amarre de frambuesas",
+   "foto": "/img/subidas/video-amarra.jpg",
+   "duracion": "0:44",
+   "resumen": "El trenzado artesanal de las cañas, en el huerto."
+  },
+  {
+   "id": "vi5",
+   "enlace": "https://drive.google.com/file/d/1Dp_gG5IRSJqyrQVfKDp3LtjTIXMlRbcH/view",
+   "titulo": "Preparar el arándano antes de plantar",
+   "foto": "/img/subidas/video-pre-poda.jpg",
+   "duracion": "1:39",
+   "resumen": "Poda de una planta de un año recién llegada del vivero."
+  },
+  {
+   "id": "vi6",
+   "enlace": "https://drive.google.com/file/d/1pxt5t4iZVrQYGqGaK7sE3PQCqz8Tij6-/view",
+   "titulo": "Poda de arándanos jóvenes",
+   "foto": "/img/subidas/video-primera-poda.jpg",
+   "duracion": "2:28",
+   "resumen": "Cómo abrir la planta y despejar la fruta del suelo."
+  },
+  {
+   "id": "vi7",
+   "enlace": "https://drive.google.com/file/d/1HP7kMYh6UBH9htsbRG82SPxoU_sETFgA/view",
+   "titulo": "Poda de arándanos adultos",
+   "foto": "/img/subidas/video-poda-ar-adultos.jpg",
+   "duracion": "2:57",
+   "resumen": "Renovación de madera para mejorar calibre y calidad en plantas de siete años."
+  },
+  {
+   "id": "vi8",
+   "enlace": "https://drive.google.com/file/d/1JbxKseoq5lPTa_SJldBjbbr7C2KcLpez/view",
+   "titulo": "Recuperar manzanos antiguos",
+   "foto": "/img/subidas/video-poda-arboles.jpg",
+   "duracion": "3:34",
+   "resumen": "Poda de limpieza y renovación en una quinta de 70 a 100 años."
+  }
+ ],
+ "material": [
+  {
+   "id": "ma1",
+   "archivo": "/docs/cartilla-manejo-del-frambueso.pdf",
+   "titulo": "Manejo del frambueso",
+   "resumen": "Cartilla de campo con suelo, poda, riego, sanidad y cosecha.",
+   "detalle": "2 páginas, 2026",
+   "foto": "/img/subidas/doc-cartilla-manejo-del-frambueso.jpg"
+  },
+  {
+   "id": "ma2",
+   "archivo": "/docs/protocolo-plantacion-frutales.pdf",
+   "titulo": "Plantación de frutales",
+   "resumen": "Calicatas, laboreo profundo, camellones y plantación de cerezos y avellanos.",
+   "detalle": "11 páginas, 2022",
+   "foto": "/img/subidas/doc-protocolo-plantacion-frutales.jpg"
+  },
+  {
+   "id": "ma3",
+   "archivo": "/docs/protocolo-plantacion-arandanos.pdf",
+   "titulo": "Plantación de arándanos",
+   "resumen": "Paso a paso sobre camellón, con goteo y malla antimaleza.",
+   "detalle": "6 páginas, 2021",
+   "foto": "/img/subidas/doc-protocolo-plantacion-arandanos.jpg"
+  },
+  {
+   "id": "ma4",
+   "archivo": "/docs/protocolo-plantacion-frambuesas.pdf",
+   "titulo": "Plantación de frambuesas",
+   "resumen": "Protocolo del convenio INDAP-IICA para productores de Los Sauces.",
+   "detalle": "6 páginas, 2020",
+   "foto": "/img/subidas/doc-protocolo-plantacion-frambuesas.jpg"
+  }
+ ],
+ "ferias": [
+  {
+   "id": "fe1",
+   "foto": "/img/subidas/feria-reino-unido.jpg",
+   "lugar": "Reino Unido, 2012",
+   "texto": "Degustación de arándanos de comercio justo"
+  },
+  {
+   "id": "fe2",
+   "foto": "/img/subidas/feria-madrid.jpg",
+   "lugar": "Madrid, 2018",
+   "texto": "Feria Fruit Attraction"
+  },
+  {
+   "id": "fe3",
+   "foto": "/img/subidas/visita-espana.jpg",
+   "lugar": "España, 2018",
+   "texto": "Visita a olivares con riego por goteo"
+  },
+  {
+   "id": "fe4",
+   "foto": "/img/subidas/feria-bogota.jpg",
+   "lugar": "Bogotá, 2019",
+   "texto": "Feria de flores Proflora"
+  }
+ ],
+ "huerto": [
+  {
+   "id": "hu1",
+   "foto": "/img/subidas/huerto-1.jpg",
+   "fecha": "Septiembre de 2024",
+   "texto": "Suelo trabajado y camellones listos."
+  },
+  {
+   "id": "hu2",
+   "foto": "/img/subidas/huerto-2.jpg",
+   "fecha": "Marzo de 2025",
+   "texto": "Primera temporada, con malla, goteo y postes."
+  },
+  {
+   "id": "hu3",
+   "foto": "/img/subidas/huerto-3.jpg",
+   "fecha": "Noviembre de 2025",
+   "texto": "Hileras cerradas al inicio del segundo verano."
+  },
+  {
+   "id": "hu4",
+   "foto": "/img/subidas/huerto-4.jpg",
+   "fecha": "Diciembre de 2025",
+   "texto": "Fruta en bandeja."
+  }
+ ],
+ "servicios": [
+  {
+   "id": "se1",
+   "titulo": "Asesoría en berries y frutales",
+   "descripcion": "Manejo de frambuesas, arándanos, moras, avellano europeo y maqui durante la temporada, con visitas periódicas al huerto."
+  },
+  {
+   "id": "se2",
+   "titulo": "Riego tecnificado y fertirriego",
+   "descripcion": "Diseño y ejecución de sistemas de riego, casetas de fertirriego y bombeo con energía solar."
+  },
+  {
+   "id": "se3",
+   "titulo": "Proyectos INDAP y CNR",
+   "descripcion": "Formulación de la propuesta, diseño, dirección y supervisión técnica de proyectos de riego."
+  },
+  {
+   "id": "se4",
+   "titulo": "Plantación de huertos nuevos",
+   "descripcion": "Preparación de suelo, marco de plantación, elección de variedad e instalación del riego."
+  },
+  {
+   "id": "se5",
+   "titulo": "Recarga de acuíferos",
+   "descripcion": "Proyectos de recarga en predios agrícolas de la zona sur, a través de Acuíferos Chile SpA."
+  },
+  {
+   "id": "se6",
+   "titulo": "Poda y capacitación en terreno",
+   "descripcion": "Jornadas prácticas de poda, conducción y propagación para equipos de trabajo y grupos de productores."
+  }
+ ],
+ "trayectoria": [
+  {
+   "id": "tr1",
+   "lugar": "Volcanes Patagonia SpA",
+   "periodo": "2026 – hoy",
+   "cargo": "Socio fundador, dirección técnica",
+   "enlace": "https://volcanespatagonia.cl/"
+  },
+  {
+   "id": "tr2",
+   "lugar": "Acuíferos Chile SpA",
+   "periodo": "2024 – hoy",
+   "cargo": "Socio y gerente general"
+  },
+  {
+   "id": "tr3",
+   "lugar": "Mawenko Limitada",
+   "periodo": "2021 – hoy",
+   "cargo": "Socio director, proyectos de riego INDAP y CNR"
+  },
+  {
+   "id": "tr4",
+   "lugar": "Sociedad Agrícola Los Cortes",
+   "periodo": "2017 – hoy",
+   "cargo": "Socio director y administrador"
+  },
+  {
+   "id": "tr5",
+   "lugar": "Consultora Global Berries",
+   "periodo": "2014 – hoy",
+   "cargo": "Socio director y gerente de proyectos"
+  },
+  {
+   "id": "tr6",
+   "lugar": "INDAP",
+   "periodo": "2004 – hoy",
+   "cargo": "Consultor de riego"
+  },
+  {
+   "id": "tr7",
+   "lugar": "Apiarándanos (Apicoop)",
+   "periodo": "2007 – 2024",
+   "cargo": "Gerente"
+  },
+  {
+   "id": "tr8",
+   "lugar": "CONADI",
+   "periodo": "2003 – 2005",
+   "cargo": "Consultor de proyectos de riego"
+  },
+  {
+   "id": "tr9",
+   "lugar": "Inca Gold Brand",
+   "periodo": "1998 – 2000",
+   "cargo": "Representante en Chile"
+  },
+  {
+   "id": "tr10",
+   "lugar": "Fundación Instituto Indígena",
+   "periodo": "1997 – 1999",
+   "cargo": "Asesor de proyectos"
+  }
+ ],
+ "cifras": [
+  {
+   "id": "ci1",
+   "numero": "+25 años",
+   "texto": "de experiencia en producción y asesoría agrícola"
+  },
+  {
+   "id": "ci2",
+   "numero": "273",
+   "texto": "agricultores de La Araucanía asesorados con Global Berries entre 2020 y 2022"
+  },
+  {
+   "id": "ci3",
+   "numero": "41",
+   "texto": "productores de frambuesa de Freire en asesoría, programa Alianzas Productivas"
+  },
+  {
+   "id": "ci4",
+   "numero": "Desde 2004",
+   "texto": "consultor de riego de INDAP"
+  }
+ ],
+ "temporadas": [
+  {
+   "id": "invierno",
+   "labor": "Poda y plantación de frutales",
+   "texto": "Se sacan las cañas que ya dieron fruta y se plantan los frutales a raíz desnuda.",
+   "foto": "/img/v3/invierno-poda.jpg",
+   "boton": "Ver videos de poda",
+   "enlace": "#videos",
+   "nombre": "Invierno",
+   "meses": "Junio a agosto"
+  },
+  {
+   "id": "primavera",
+   "labor": "Plantación de frambuesas",
+   "texto": "Se planta sobre malla, con el goteo ya probado, y se parte con el nitrógeno.",
+   "foto": "/img/v3/primavera.jpg",
+   "boton": "Descargar los protocolos",
+   "enlace": "#material",
+   "nombre": "Primavera",
+   "meses": "Septiembre a noviembre"
+  },
+  {
+   "id": "verano",
+   "labor": "Cosecha",
+   "texto": "La fruta se saca cada dos o tres días, en las horas frescas de la mañana, y pasa rápido a la sombra o al frío.",
+   "foto": "/img/v3/verano-cosecha.jpg",
+   "boton": "Agenda una visita",
+   "enlace": "#contacto",
+   "nombre": "Verano",
+   "meses": "Diciembre a febrero"
+  },
+  {
+   "id": "otono",
+   "labor": "Segunda cosecha y suelo",
+   "texto": "Las variedades remontantes vuelven a dar fruta, y se aplica la cal que el suelo necesita.",
+   "foto": "/img/v3/otono.jpg",
+   "boton": "Ver los servicios",
+   "enlace": "#servicios",
+   "nombre": "Otoño",
+   "meses": "Marzo a mayo"
+  }
+ ]
+}

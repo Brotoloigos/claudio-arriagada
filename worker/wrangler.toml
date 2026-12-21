@@ -1,0 +1,21 @@
+name = "claudio-arriagada"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[vars]
+DOMINIO = "claudioarriagadaconsultor.cl"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+not_found_handling = "none"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "claudio-arriagada"
+database_id = "pendiente"
+
+[[kv_namespaces]]
+binding = "ARCHIVOS"
+id = "pendiente"

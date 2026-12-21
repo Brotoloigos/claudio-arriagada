@@ -1,0 +1,1 @@
+{"name":"Editar mi página","short_name":"Mi página","start_url":"/editar","scope":"/","display":"standalone","background_color":"#EDF4E1","theme_color":"#0E3F22","icons":[{"src":"/editor/icono-180.png","sizes":"180x180","type":"image/png"},{"src":"/editor/icono-512.png","sizes":"512x512","type":"image/png"}]}

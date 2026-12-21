@@ -7,5 +7,6 @@ baseurl: ""
 indexar: true
 lang: es
 exclude:
+  - worker
   - README.md
   - .pages.yml
