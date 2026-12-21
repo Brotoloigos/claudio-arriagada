@@ -50,7 +50,7 @@ export function pagina(d, { editar = false, dominio = 'https://claudioarriagadac
 <section class="hero" id="inicio">
 <div class="w cab"${gr('portada')}><h1>${e(g.titular)}</h1><div><p>${e(g.bajada)}</p><a class="btn" href="#contacto">Agenda una visita</a></div></div>
 <div class="tem" role="group" aria-label="El año del huerto, por estación">${d.temporadas.map(t => { const on = t.id === estacion; return `
-<article class="${t.id}${on ? ' on' : ''}"${ed('temporadas', t)}><img src="${e(t.foto)}" alt="" decoding="async">
+<article class="${t.id}${on ? ' on' : ''}"${ed('temporadas', t)}><picture>${t.foto_tel ? `<source media="(max-width:900px)" srcset="${e(t.foto_tel)}">` : ''}<img src="${e(t.foto)}" alt="" decoding="async"></picture>
 <button type="button" aria-expanded="${on}" aria-controls="t-${t.id}">${e(t.nombre)}</button>
 <div class="ficha" id="t-${t.id}"><p class="me">${e(t.nombre)}, ${e((t.meses || '').toLowerCase())}</p><h2>${e(t.labor)}</h2><p>${e(t.texto)}</p>${t.enlace && t.boton ? `<a href="${e(t.enlace)}">${e(t.boton)}</a>` : ''}</div></article>`; }).join('')}
 </div></section>
@@ -61,7 +61,7 @@ export function pagina(d, { editar = false, dominio = 'https://claudioarriagadac
 <div><h2${ad('servicios')}>En qué te puedo ayudar</h2><ul>${L('servicios').map(s => `<li${ed('servicios', s)}><h3><a href="#contacto" data-servicio="${e(s.titulo)}">${e(s.titulo)}</a></h3><p>${e(s.descripcion)}</p></li>`).join('')}</ul></div></section>
 
 <section id="proyectos" class="proy w"><h2${ad('proyectos')}>Proyectos</h2>
-<div class="vis">${L('proyectos').map((p, i) => `<article${i ? '' : ' class="on"'}><h3${ed('proyectos', p)}><button type="button" aria-expanded="${!i}" aria-controls="p-${p.id}"><span>${e(p.titulo)}</span><small>${e(p.comuna)}</small></button></h3>
+<div class="vis">${L('proyectos').map((p, i) => `<article${i ? '' : ' class="on"'}><h3${ed('proyectos', p)}><button type="button" aria-expanded="${!i}" aria-controls="p-${p.id}"><img class="mini" src="${e(p.foto)}" alt="" loading="lazy" decoding="async"><span>${e(p.titulo)}</span><small>${e(p.comuna)}</small></button></h3>
 <div class="det" id="p-${p.id}"><img src="${e(p.foto)}" alt="${e(p.titulo)}" loading="lazy" decoding="async"><p>${p.cultivo ? `<b>${e(p.cultivo)}.</b> ` : ''}${e(p.resumen)}</p>${p.enlace ? (esVideo(p.enlace) ? `<a class="mas" data-video="${e(p.titulo)}" href="${e(p.enlace)}" target="_blank" rel="noopener">Ver el video</a>` : `<a class="mas" href="${e(p.enlace)}"${ext(p.enlace)}>Visitar el sitio</a>`) : ''}</div></article>`).join('')}</div></section>
 
 ${L('huerto').length ? `<section class="hue"><div class="w"${gr('titulo_huerto')}><h2>${e(g.huerto_titulo)}</h2><p>${e(g.huerto_texto)}</p></div>

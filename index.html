@@ -36,7 +36,7 @@
 <section class="hero" id="inicio">
 <div class="w cab"><h1>{{ g.titular | escape }}</h1><div><p>{{ g.bajada | escape }}</p><a class="btn" href="#contacto">Agenda una visita</a></div></div>
 <div class="tem" role="group" aria-label="El año del huerto, por estación">{% for t in site.data.temporadas %}
-<article class="{{ t.id }}{% if t.id == 'verano' %} on{% endif %}"><img src="{{ t.foto | relative_url }}" alt="" decoding="async">
+<article class="{{ t.id }}{% if t.id == 'verano' %} on{% endif %}"><picture>{% if t.foto_tel %}<source media="(max-width:900px)" srcset="{{ t.foto_tel | relative_url }}">{% endif %}<img src="{{ t.foto | relative_url }}" alt="" decoding="async"></picture>
 <button type="button" aria-expanded="{% if t.id == 'verano' %}true{% else %}false{% endif %}" aria-controls="t-{{ t.id }}">{{ t.nombre }}</button>
 <div class="ficha" id="t-{{ t.id }}"><p class="me">{{ t.nombre }}, {{ t.meses | downcase }}</p><h2>{{ t.labor | escape }}</h2><p>{{ t.texto | escape }}</p><a href="{{ t.enlace }}">{{ t.boton | escape }}</a></div></article>{% endfor %}
 </div></section>
@@ -47,14 +47,14 @@
 <div><h2>En qué te puedo ayudar</h2><ul>{% for s in site.data.servicios %}<li><h3><a href="#contacto" data-servicio="{{ s.titulo | escape }}">{{ s.titulo | escape }}</a></h3><p>{{ s.descripcion | escape }}</p></li>{% endfor %}</ul></div></section>
 
 <section id="proyectos" class="proy w"><h2>Proyectos</h2>
-<div class="vis">{% for p in site.data.proyectos %}<article{% if forloop.first %} class="on"{% endif %}><h3><button type="button" aria-expanded="{% if forloop.first %}true{% else %}false{% endif %}" aria-controls="p{{ forloop.index }}"><span>{{ p.titulo | escape }}</span><small>{{ p.comuna | escape }}</small></button></h3>
+<div class="vis">{% for p in site.data.proyectos %}<article{% if forloop.first %} class="on"{% endif %}><h3><button type="button" aria-expanded="{% if forloop.first %}true{% else %}false{% endif %}" aria-controls="p{{ forloop.index }}"><img class="mini" src="{{ p.foto | relative_url }}" alt="" loading="lazy" decoding="async"><span>{{ p.titulo | escape }}</span><small>{{ p.comuna | escape }}</small></button></h3>
 <div class="det" id="p{{ forloop.index }}"><img src="{{ p.foto | relative_url }}" alt="{{ p.titulo | escape }}" loading="lazy" decoding="async"><p><b>{{ p.cultivo | escape }}.</b> {{ p.resumen | escape }}</p>{% if p.enlace and p.enlace != "" %}{% if p.enlace contains "drive.google.com" or p.enlace contains "youtu" %}<a class="mas" data-video="{{ p.titulo | escape }}" href="{{ p.enlace }}" target="_blank" rel="noopener">Ver el video</a>{% else %}<a class="mas" href="{{ p.enlace }}" target="_blank" rel="noopener">Visitar el sitio</a>{% endif %}{% endif %}</div></article>{% endfor %}</div></section>
 
 {% if site.data.huerto.size > 0 %}<section class="hue"><div class="w"><h2>De la tierra a la cosecha en quince meses</h2><p>Un huerto de frambuesas en la Región de Los Ríos, visita a visita.</p></div>
 <ol>{% for e in site.data.huerto %}<li><img src="{{ e.foto | relative_url }}" alt="{{ e.texto | escape }}" width="900" height="900" loading="lazy" decoding="async"><b>{{ e.fecha | escape }}</b><span>{{ e.texto | escape }}</span></li>{% endfor %}</ol></section>{% endif %}
 
 <section id="charlas" class="cha"><img src="{{ '/img/v3/charla.jpg' | relative_url }}" alt="Claudio Arriagada expone en el día de campo de la Cooperativa Newen al Sur, en Freire" width="1300" height="1200" loading="lazy" decoding="async">
-<div><h2>Charlas y prensa</h2><ul>{% for c in charlas %}{% assign m = c.fecha | date: "%-m" | minus: 1 %}{% if forloop.index == 6 %}</ul><details><summary>Ver las anteriores y la prensa</summary><ul>{% endif %}<li><span>{{ meses[m] | capitalize }} de {{ c.fecha | date: "%Y" }}</span><b>{% if c.enlace and c.enlace != "" %}<a href="{{ c.enlace }}" target="_blank" rel="noopener">{{ c.titulo | escape }}</a>{% else %}{{ c.titulo | escape }}{% endif %}</b><span>{{ c.lugar | escape }}</span></li>{% endfor %}</ul>{% if charlas.size > 5 %}</details>{% endif %}
+<div><h2>Charlas y prensa</h2><ul>{% for c in charlas %}{% assign m = c.fecha | date: "%-m" | minus: 1 %}{% if forloop.index == 6 %}</ul><details><summary>Ver las anteriores y la prensa</summary><ul>{% endif %}<li{% if c.foto and c.foto != "" %} class="cf tel"{% endif %}>{% if c.foto and c.foto != "" %}<img src="{{ c.foto | relative_url }}" alt="" loading="lazy" decoding="async">{% endif %}<div><span>{{ meses[m] | capitalize }} de {{ c.fecha | date: "%Y" }}</span><b>{% if c.enlace and c.enlace != "" %}<a href="{{ c.enlace }}" target="_blank" rel="noopener">{{ c.titulo | escape }}</a>{% else %}{{ c.titulo | escape }}{% endif %}</b><span>{{ c.lugar | escape }}</span></div></li>{% endfor %}</ul>{% if charlas.size > 5 %}</details>{% endif %}
 <p class="inv">¿Organizas un día de campo o una capacitación? <a href="#contacto" data-servicio="Poda y capacitación en terreno">Invítame a exponer</a></p></div></section>
 
 <section id="videos" class="vid"><div class="w"><h2>Aprende a podar y plantar en video</h2>
@@ -100,6 +100,7 @@
   }
   var mes=new Date().getMonth();
   grupo('.tem',true)(mes===11||mes<2?'verano':mes<5?'otono':mes<8?'invierno':'primavera');
+  var est=[].slice.call(document.querySelectorAll('.tem>article')),ya=est.findIndex(function(a){return a.classList.contains('on')});est.forEach(function(a,i){a.style.setProperty('--o',(i-ya+4)%4)});
   grupo('.vis',false);
 
   var d=document.getElementById('vd'),f=d.querySelector('.vf'),t=document.getElementById('vdt');

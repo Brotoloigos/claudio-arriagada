@@ -480,7 +480,8 @@
    "boton": "Agenda una visita",
    "enlace": "#contacto",
    "nombre": "Verano",
-   "meses": "Diciembre a febrero"
+   "meses": "Diciembre a febrero",
+   "foto_tel": "/img/v3/verano-telefono.jpg"
   },
   {
    "id": "otono",

@@ -22,6 +22,7 @@
   enlace: "#contacto"
   boton: Agenda una visita
   foto: /img/v3/verano-cosecha.jpg
+  foto_tel: /img/v3/verano-telefono.jpg
 - id: otono
   nombre: Otoño
   meses: Marzo a mayo

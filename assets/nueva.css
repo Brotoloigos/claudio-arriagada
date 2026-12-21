@@ -174,7 +174,6 @@ body{font-size:17px}
 .tem article{flex:none;height:62px;transition:height .45s cubic-bezier(.3,.7,.2,1)}
 .tem article.on{height:460px}
 .tem article+article{border-left:0}.tem article{border-top:1px solid rgba(255,255,255,.22)}
-.tem article:not(.on) img{opacity:0}
 .tem button,.tem article button{justify-content:flex-start;padding-inline:max(4vw,18px);font-size:21px}
 .tem article:not(.on) button::after{content:"";margin-left:auto;align-self:center;width:11px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:translateY(-3px) rotate(45deg)}
 .ficha,.tem article:not(:first-child) .ficha{width:100%;padding:20px max(4vw,18px) 18px}
@@ -210,3 +209,29 @@ body{font-size:17px}
 .vf video{width:100%;height:100%;display:block;background:#000}
 .serv>img{min-height:100%}
 @media(max-width:900px){.cha li.cf{grid-template-columns:84px minmax(0,1fr);gap:14px}.cha li.cf>img{width:84px;height:84px}.serv>img{min-height:0}}
+/* color en el telefono: fotos donde antes habia barras lisas */
+.mini{display:none}
+@media(min-width:901px){.cha li.cf.tel{display:block}.cha li.cf.tel>img{display:none}}
+@media(max-width:900px){
+.cab{padding-block:14px 24px}
+.tem article{height:104px;order:var(--o,0);border-top:0;border-bottom:3px solid var(--campo)}
+.tem article.on{height:560px;border-bottom:0}
+.tem .on img{height:370px;bottom:auto}
+.tem .verano img{object-position:50% 50%}
+.tem article:not(.on) img{filter:none;object-position:50% 38%}
+.tem article.invierno:not(.on) img{object-position:50% 22%}
+.tem article:not(.on)::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,63,34,.88),rgba(14,63,34,.4) 46%,rgba(14,63,34,0) 72%,rgba(14,63,34,.6));pointer-events:none}
+.tem article:not(.on) button::before,.tem article:not(.on) button:hover::before{display:none}
+.tem article button{align-items:center;font-size:25px;line-height:1.2}
+.tem article:not(.on) button::after{width:13px;height:13px;filter:drop-shadow(0 0 3px rgba(0,0,0,.8))}
+.cif{background:var(--brote)}
+.cif dt{color:var(--campo2);font-size:34px}.cif dd{color:#25402F}
+.proy h3 button{display:grid;grid-template-columns:84px minmax(0,1fr);column-gap:16px;row-gap:2px;padding-block:12px;align-content:center}
+.proy .mini{display:block;width:84px;height:84px;object-fit:cover;grid-row:1/3}
+.proy h3 button span{align-self:end}.proy h3 button small{align-self:start}
+.proy .on .mini{display:none}.proy .on h3 button{display:flex}
+.vid{background:var(--campo)}.vid h2,.vid a{color:#fff}.vid a>span:last-child{color:#DCEBCB}
+.cha .inv a{display:flex;align-items:center;justify-content:center;min-height:54px;margin-top:14px;background:var(--fruta);color:#fff;border-radius:4px;text-decoration:none}
+.con{padding-top:0}
+.con::before{content:"";display:block;height:300px;margin-bottom:44px;background:url(/img/v3/lilium-telefono.jpg) 50% 60%/cover}
+}

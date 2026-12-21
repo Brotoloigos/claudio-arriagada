@@ -51,6 +51,7 @@ export const SECCIONES = {
     { n: 'labor', l: 'Labor principal', t: 'texto', req: true },
     { n: 'texto', l: 'Texto', t: 'parrafo' },
     { n: 'foto', l: 'Foto', t: 'foto', req: true },
+    { n: 'foto_tel', l: 'Otra foto para el teléfono (opcional)', t: 'foto' },
     { n: 'boton', l: 'Texto del enlace', t: 'texto' },
     { n: 'enlace', l: 'A dónde lleva', t: 'opcion', op: ['#contacto', '#servicios', '#proyectos', '#charlas', '#videos', '#material', '#sobre-mi'] },
     { n: 'nombre', t: 'fijo' }, { n: 'meses', t: 'fijo' }] },

@@ -11,6 +11,7 @@
   }
   var mes=new Date().getMonth();
   grupo('.tem',true)(mes===11||mes<2?'verano':mes<5?'otono':mes<8?'invierno':'primavera');
+  var est=[].slice.call(document.querySelectorAll('.tem>article')),ya=est.findIndex(function(a){return a.classList.contains('on')});est.forEach(function(a,i){a.style.setProperty('--o',(i-ya+4)%4)});
   grupo('.vis',false);
 
   var d=document.getElementById('vd'),f=d.querySelector('.vf'),t=document.getElementById('vdt');
